@@ -1,0 +1,3313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BINGO SHOW DA FAMÍLIA - Edição Especial de Auditório</title>
+    <style>
+        /* =====================================================================
+           1. RESET, VARIÁVEIS E TEMA LUXO / PROGRAMA DE AUDITÓRIO (100% OFFLINE)
+           ===================================================================== */
+        :root {
+            --bg-deep: #0b0719;
+            --bg-mid: #160d33;
+            --bg-card: rgba(23, 14, 52, 0.92);
+            --bg-card-solid: #170e34;
+            --gold-100: #fef3c7;
+            --gold-300: #fcd34d;
+            --gold-400: #fbbf24;
+            --gold-500: #f59e0b;
+            --gold-600: #d97706;
+            --emerald-400: #34d399;
+            --emerald-500: #10b981;
+            --emerald-600: #059669;
+            --red-500: #ef4444;
+            --red-600: #dc2626;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-gold: rgba(251, 191, 36, 0.35);
+            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-display: Georgia, "Times New Roman", serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top center, #251454 0%, #130b2e 50%, #090514 100%);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* =====================================================================
+           2. LUZES DE PALCO E CABEÇALHO DO SHOW
+           ===================================================================== */
+        .stage-lights {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 5px 12px;
+            background: #070410;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+        }
+
+        .bulb {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold-400);
+            box-shadow: 0 0 8px var(--gold-400), 0 0 14px var(--gold-500);
+            animation: blinkBulb 1.4s infinite alternate;
+        }
+
+        .bulb:nth-child(even) {
+            animation-delay: 0.7s;
+            background: #fef08a;
+        }
+
+        @keyframes blinkBulb {
+            0% {
+                opacity: 0.35;
+                transform: scale(0.85);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.15);
+            }
+        }
+
+        .app-header {
+            background: rgba(11, 7, 25, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-gold);
+            padding: 10px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .header-inner {
+            max-width: 1520px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-star {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #fde047, #d97706);
+            color: #0b0719;
+            font-weight: 900;
+            font-size: 1.35rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 18px rgba(245, 158, 11, 0.5);
+        }
+
+        .brand-title {
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: clamp(1.05rem, 1.8vw, 1.45rem);
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #fef08a 0%, #fbbf24 50%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-sub {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            color: var(--gold-300);
+            opacity: 0.85;
+            font-weight: 700;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            background: rgba(0, 0, 0, 0.45);
+            padding: 5px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-tab {
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            background: transparent;
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-tab:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+            color: #0b0719;
+            font-weight: 800;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
+        }
+
+        .quick-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-qr-trigger {
+            padding: 8px 14px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #fde047, #f59e0b);
+            color: #0b0719;
+            font-weight: 900;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.4);
+        }
+
+        .btn-qr-trigger:hover {
+            filter: brightness(1.08);
+        }
+
+        .toggle-pill {
+            padding: 8px 11px;
+            border-radius: 10px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(30, 20, 65, 0.85);
+            color: #94a3b8;
+        }
+
+        .toggle-pill.on {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: rgba(52, 211, 153, 0.5);
+            color: #6ee7b7;
+        }
+
+        /* =====================================================================
+           3. PAINEL PRINCIPAL TV (GRID 2 COLUNAS DE ALTURA IGUAL)
+           ===================================================================== */
+        .main-wrapper {
+            max-width: 1520px;
+            margin: 0 auto;
+            padding: 14px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-height: calc(100vh - 82px);
+        }
+
+        .tv-grid {
+            display: grid;
+            grid-template-columns: minmax(340px, 38%) 1fr;
+            gap: 16px;
+            align-items: stretch;
+            flex: 1;
+        }
+
+        @media (max-width: 1024px) {
+            .tv-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .luxury-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 22px;
+            padding: 18px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(254, 243, 199, 0.12);
+        }
+
+        /* Coluna Esquerda: Globo Digital */
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .globe-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .globe-card::before {
+            content: "";
+            position: absolute;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 260px;
+            height: 260px;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.18) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .globe-top-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--gold-300);
+        }
+
+        .globe-top-bar strong {
+            color: #ffffff;
+            font-size: 0.92rem;
+        }
+
+        .globe-stage {
+            margin: 12px 0 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .globe-halo {
+            width: clamp(165px, 16vw, 215px);
+            height: clamp(165px, 16vw, 215px);
+            border-radius: 50%;
+            padding: 12px;
+            background: linear-gradient(180deg, rgba(251, 191, 36, 0.25), rgba(88, 28, 135, 0.35));
+            border: 2px solid rgba(251, 191, 36, 0.55);
+            box-shadow: 0 0 40px rgba(245, 158, 11, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bingo-ball-3d {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 28%, #ffffff 0%, #f1f5f9 48%, #cbd5e1 85%, #94a3b8 100%);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.65), inset -6px -8px 16px rgba(15, 23, 42, 0.35), inset 5px 5px 12px #ffffff;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bingo-ball-ring {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 6px solid var(--ring-color, #f59e0b);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.18);
+        }
+
+        .ball-letter {
+            font-size: clamp(1.3rem, 2vw, 1.85rem);
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: var(--ring-color, #d97706);
+            line-height: 1;
+        }
+
+        .ball-number {
+            font-size: clamp(3.1rem, 4.8vw, 4.6rem);
+            font-weight: 900;
+            color: #090514;
+            line-height: 1;
+            margin-top: 2px;
+        }
+
+        @keyframes spinBall {
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(180deg) scale(1.07);
+            }
+
+            100% {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        .spinning {
+            animation: spinBall 0.35s linear infinite;
+        }
+
+        @keyframes popBall {
+            0% {
+                transform: scale(0.4) rotate(-15deg);
+            }
+
+            70% {
+                transform: scale(1.1) rotate(4deg);
+            }
+
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .popped {
+            animation: popBall 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .phrase-box {
+            min-height: 54px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 6px 0 12px;
+            padding: 0 8px;
+        }
+
+        .ball-phrase {
+            font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+            font-weight: 900;
+            color: var(--gold-300);
+            line-height: 1.25;
+        }
+
+        .ball-subinfo {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .draw-actions {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-draw-main {
+            grid-column: span 2;
+            padding: 15px 20px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #fde047 0%, #f59e0b 55%, #ea580c 100%);
+            color: #090514;
+            font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            box-shadow: 0 8px 24px rgba(245, 158, 11, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-draw-main:hover:not(:disabled) {
+            filter: brightness(1.07);
+            transform: translateY(-1px);
+        }
+
+        .btn-draw-main:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .btn-celebrate {
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #10b981, #047857);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.86rem;
+            text-transform: uppercase;
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-reset {
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            color: #e2e8f0;
+            font-weight: 700;
+            font-size: 0.86rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-reset:hover {
+            background: rgba(153, 27, 27, 0.65);
+            border-color: rgba(248, 113, 113, 0.5);
+        }
+
+        .goal-selector {
+            width: 100%;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .goal-chip {
+            padding: 5px 10px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--gold-100);
+            font-weight: 700;
+            font-size: 0.73rem;
+        }
+
+        .goal-chip.active,
+        .goal-chip:hover {
+            background: rgba(251, 191, 36, 0.25);
+            border-color: var(--gold-400);
+            color: #ffffff;
+        }
+
+        /* Últimas Bolas Sorteadas */
+        .recent-card {
+            padding: 14px 18px;
+        }
+
+        .recent-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--gold-300);
+            margin-bottom: 10px;
+        }
+
+        .recent-list {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 52px;
+            flex-wrap: wrap;
+        }
+
+        .mini-ball {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 4px solid var(--ring-color, #f59e0b);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+        }
+
+        .mini-ball span:first-child {
+            font-size: 0.62rem;
+            font-weight: 900;
+            color: var(--ring-color, #d97706);
+            line-height: 1;
+        }
+
+        .mini-ball span:last-child {
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: #090514;
+            line-height: 1.1;
+        }
+
+        /* Coluna Direita: Painel de Conferência 1 a 75 (100% altura esticada) */
+        .board-card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .board-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+        }
+
+        .board-title {
+            font-family: var(--font-display);
+            font-size: clamp(1rem, 1.5vw, 1.35rem);
+            font-weight: 900;
+            color: var(--gold-300);
+            letter-spacing: 0.6px;
+        }
+
+        .board-legend {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+
+        .master-board-grid {
+            flex: 1;
+            display: grid;
+            grid-template-rows: repeat(5, 1fr);
+            gap: 10px;
+            min-height: 360px;
+        }
+
+        .board-row {
+            display: grid;
+            grid-template-columns: clamp(46px, 4.5vw, 68px) repeat(15, 1fr);
+            gap: 6px;
+            align-items: stretch;
+        }
+
+        @media (max-width: 768px) {
+            .board-row {
+                grid-template-columns: 38px repeat(8, 1fr);
+            }
+        }
+
+        .row-letter-badge {
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: clamp(1.35rem, 2.2vw, 2.2rem);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .badge-B {
+            background: linear-gradient(180deg, #f43f5e, #be123c);
+            color: #ffffff;
+        }
+
+        .badge-I {
+            background: linear-gradient(180deg, #fbbf24, #d97706);
+            color: #090514;
+        }
+
+        .badge-N {
+            background: linear-gradient(180deg, #10b981, #047857);
+            color: #ffffff;
+        }
+
+        .badge-G {
+            background: linear-gradient(180deg, #0ea5e9, #0369a1);
+            color: #ffffff;
+        }
+
+        .badge-O {
+            background: linear-gradient(180deg, #a855f7, #7e22ce);
+            color: #ffffff;
+        }
+
+        .board-num-cell {
+            border-radius: 10px;
+            background: rgba(15, 10, 36, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(148, 163, 184, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.15rem, 1.95vw, 2.05rem);
+            font-weight: 800;
+            transition: all 0.25s ease;
+            user-select: none;
+        }
+
+        .board-num-cell.drawn {
+            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+            border-color: #fef08a;
+            color: #090514;
+            font-weight: 900;
+            box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
+        }
+
+        .board-num-cell.latest {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            border-color: #fecaca;
+            color: #ffffff;
+            font-weight: 900;
+            animation: pulseCurrent 1.2s infinite;
+            z-index: 5;
+        }
+
+        @keyframes pulseCurrent {
+
+            0%,
+            100% {
+                transform: scale(1.04);
+                box-shadow: 0 0 16px rgba(239, 68, 68, 0.85);
+            }
+
+            50% {
+                transform: scale(1.12);
+                box-shadow: 0 0 26px rgba(254, 202, 202, 1);
+            }
+        }
+
+        /* =====================================================================
+           4. BARRA INFERIOR: ESTÚDIO DE VOZ & MÚSICA INSTRUMENTAL
+           ===================================================================== */
+        .studio-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 900px) {
+            .studio-bar {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .studio-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 12px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .studio-box-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .studio-box-title {
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--gold-300);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .studio-controls-row {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 10px;
+            align-items: end;
+        }
+
+        @media (max-width: 520px) {
+            .studio-controls-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .dark-select,
+        .dark-input {
+            width: 100%;
+            background: #0d0821;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            border-radius: 10px;
+            padding: 8px 10px;
+            color: #ffffff;
+            font-size: 0.82rem;
+            outline: none;
+        }
+
+        .dark-select:focus,
+        .dark-input:focus {
+            border-color: var(--gold-400);
+        }
+
+        .btn-mini-gold {
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: var(--gold-400);
+            color: #090514;
+            font-weight: 800;
+            font-size: 0.76rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-mini-dark {
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: rgba(30, 41, 59, 0.95);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            color: #e2e8f0;
+            font-weight: 700;
+            font-size: 0.76rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-mini-dark.playing {
+            background: rgba(16, 185, 129, 0.22);
+            border-color: #34d399;
+            color: #6ee7b7;
+        }
+
+        .volume-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .volume-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .volume-slider {
+            width: 100%;
+            accent-color: var(--gold-400);
+            cursor: pointer;
+            height: 6px;
+        }
+
+        /* =====================================================================
+           5. ABA CARTELA & IMPRESSÃO E ABA SITUAÇÕES DA FAMÍLIA
+           ===================================================================== */
+        .subpage-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .two-col-sub {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 920px) {
+            .two-col-sub {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .bingo-card-header-5 {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .bingo-card-col-head {
+            padding: 10px 4px;
+            border-radius: 12px;
+            text-align: center;
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: 1.45rem;
+        }
+
+        .bingo-card-grid-5 {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        .card-tile {
+            aspect-ratio: 1 / 1;
+            border-radius: 14px;
+            background: rgba(15, 10, 36, 0.9);
+            border: 2px solid rgba(148, 163, 184, 0.25);
+            color: #ffffff;
+            font-size: clamp(1.1rem, 2vw, 1.55rem);
+            font-weight: 900;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6px;
+            user-select: none;
+        }
+
+        .card-tile.marked {
+            background: radial-gradient(circle, #ef4444 0%, #991b1b 100%);
+            border-color: #fca5a5;
+            color: #ffffff;
+            transform: scale(0.95);
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.55);
+        }
+
+        .card-tile.free {
+            background: linear-gradient(135deg, #fbbf24, #b45309);
+            border-color: #fef08a;
+            color: #090514;
+        }
+
+        .card-tile.phrase-tile {
+            font-size: clamp(0.66rem, 0.95vw, 0.82rem);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* Lista de Situações da Família */
+        .phrase-editor-form {
+            display: flex;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .phrases-scroll {
+            max-height: 360px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding-right: 4px;
+        }
+
+        .phrase-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: rgba(11, 7, 25, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+        }
+
+        .btn-del-phrase {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            font-weight: 800;
+        }
+
+        /* =====================================================================
+           6. MODAL QR CODE E MODO MOBILE TELA CHEIA (?modo=cartela)
+           ===================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 3, 14, 0.86);
+            backdrop-filter: blur(8px);
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-panel {
+            background: #170e34;
+            border: 1px solid var(--border-gold);
+            border-radius: 24px;
+            max-width: 500px;
+            width: 100%;
+            padding: 24px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-weight: 900;
+        }
+
+        .qr-mode-switch {
+            display: inline-flex;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 4px;
+            border-radius: 12px;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            margin: 12px 0;
+        }
+
+        .qr-mode-btn {
+            padding: 7px 14px;
+            border-radius: 9px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            background: transparent;
+            color: #cbd5e1;
+        }
+
+        .qr-mode-btn.active {
+            background: var(--gold-400);
+            color: #090514;
+        }
+
+        .qr-box-white {
+            background: #ffffff;
+            padding: 16px;
+            border-radius: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 8px auto 14px;
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.35);
+        }
+
+        .qr-url-box {
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .url-input-row {
+            display: flex;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .file-warning {
+            margin-top: 8px;
+            font-size: 0.74rem;
+            color: var(--gold-300);
+            line-height: 1.4;
+            background: rgba(245, 158, 11, 0.12);
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        /* Interface Mobile-First Tela Cheia (?modo=cartela ou ?modo=situacoes) */
+        .mobile-standalone {
+            min-height: 100vh;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .mobile-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            padding: 10px 14px;
+        }
+
+        .mobile-bingo-banner {
+            background: linear-gradient(135deg, #10b981, #047857);
+            color: #ffffff;
+            padding: 12px;
+            border-radius: 14px;
+            text-align: center;
+            font-weight: 900;
+            font-size: 1rem;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.45);
+            animation: popBall 0.4s ease;
+        }
+
+        /* =====================================================================
+           7. TOASTS, CONFETES E IMPRESSÃO A4
+           ===================================================================== */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 90;
+        }
+
+        #toast-container {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            z-index: 85;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .toast-msg {
+            background: rgba(15, 10, 36, 0.96);
+            border: 1px solid var(--gold-400);
+            color: #fef3c7;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            #print-area {
+                display: block !important;
+            }
+
+            .print-sheet {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+                page-break-after: always;
+                padding: 10px;
+            }
+
+            .print-card {
+                border: 2px solid #000000;
+                border-radius: 10px;
+                padding: 10px;
+                background: #ffffff;
+                color: #000000;
+            }
+
+            .print-card-title {
+                text-align: center;
+                font-weight: 900;
+                font-size: 14px;
+                margin-bottom: 6px;
+                border-bottom: 1px solid #000;
+                padding-bottom: 4px;
+            }
+
+            .print-grid {
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                border-top: 1px solid #000;
+                border-left: 1px solid #000;
+            }
+
+            .print-cell {
+                border-right: 1px solid #000;
+                border-bottom: 1px solid #000;
+                aspect-ratio: 1 / 1;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                font-weight: 800;
+                font-size: 15px;
+                padding: 3px;
+            }
+
+            .print-cell.head {
+                background: #e2e8f0;
+                font-size: 16px;
+                aspect-ratio: auto;
+                padding: 5px 0;
+            }
+
+            .print-cell.phrase {
+                font-size: 9px;
+                line-height: 1.15;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Canvas de Confetes -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Notificações Toast -->
+    <div id="toast-container" class="no-print"></div>
+
+    <!-- =====================================================================
+         CABEÇALHO PRINCIPAL DO SHOW
+         ===================================================================== -->
+    <div id="main-chrome" class="no-print">
+        <div class="stage-lights">
+            <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+            <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+            <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+            <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        </div>
+
+        <header class="app-header">
+            <div class="header-inner">
+                <div class="brand">
+                    <div class="brand-star">★</div>
+                    <div>
+                        <div class="brand-title">★ BINGO SHOW DA FAMÍLIA</div>
+                        <div class="brand-sub">Edição Especial de Auditório</div>
+                    </div>
+                </div>
+
+                <nav class="nav-tabs" aria-label="Navegação Principal">
+                    <button type="button" id="tab-tv" class="nav-tab active" onclick="switchTab('tv')">📺 Painel TV
+                        (Globo)</button>
+                    <button type="button" id="tab-card" class="nav-tab" onclick="switchTab('card')">📱 Cartela &amp;
+                        Imprimir</button>
+                    <button type="button" id="tab-family" class="nav-tab" onclick="switchTab('family')">😂 Situações da
+                        Família</button>
+                </nav>
+
+                <div class="quick-controls">
+                    <button type="button" class="btn-qr-trigger" onclick="openQrModal()">📲 QR Code Cartelas</button>
+                    <button type="button" id="btn-voice-top" class="toggle-pill on" onclick="toggleVoice()">🎙️ Locutor:
+                        ON</button>
+                    <button type="button" id="btn-music-top" class="toggle-pill" onclick="toggleBgMusic()">🎵 Música:
+                        OFF</button>
+                    <button type="button" id="btn-sound-top" class="toggle-pill on" onclick="toggleSound()">🔊 Sons:
+                        ON</button>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <!-- =====================================================================
+         ABA 1: PAINEL TV (GLOBO DIGITAL + PAINEL DE CONFERÊNCIA 1 A 75)
+         ===================================================================== -->
+    <main id="view-tv" class="main-wrapper no-print">
+        <div class="tv-grid">
+            <!-- Coluna Esquerda (~38%): Globo Digital e Últimas Bolas -->
+            <div class="left-column">
+                <div class="luxury-card globe-card">
+                    <div class="globe-top-bar">
+                        <span>Objetivo: <strong id="round-goal-label">Cartela Cheia</strong></span>
+                        <span>Sorteadas: <strong id="drawn-count">0</strong> / 75</span>
+                    </div>
+
+                    <div class="globe-stage">
+                        <div class="globe-halo">
+                            <div id="ball-3d" class="bingo-ball-3d">
+                                <div id="ball-ring" class="bingo-ball-ring" style="--ring-color: #f59e0b;">
+                                    <span id="ball-letter" class="ball-letter">BINGO</span>
+                                    <span id="ball-number" class="ball-number">★</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="phrase-box">
+                            <div id="ball-phrase" class="ball-phrase">Pronto para começar o show!</div>
+                            <div id="ball-subinfo" class="ball-subinfo">Clique em "SORTEAR BOLA" ou pressione ESPAÇO
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="draw-actions">
+                        <button type="button" id="btn-draw" class="btn-draw-main" onclick="drawNextBall()">
+                            <span>🎱</span> SORTEAR BOLA
+                        </button>
+                        <button type="button" class="btn-celebrate" onclick="triggerBingoCelebration()">
+                            <span>🎉</span> BINGO! (CELEBRAR)
+                        </button>
+                        <button type="button" class="btn-reset" onclick="askResetGame()">
+                            <span>🔄</span> Nova Partida
+                        </button>
+                    </div>
+
+                    <div class="goal-selector">
+                        <span>Rodada:</span>
+                        <button type="button" class="goal-chip"
+                            onclick="setGoal('Linha / Coluna', this)">Linha/Coluna</button>
+                        <button type="button" class="goal-chip" onclick="setGoal('Em X', this)">Em X</button>
+                        <button type="button" class="goal-chip active" onclick="setGoal('Cartela Cheia', this)">Cartela
+                            Cheia</button>
+                    </div>
+                </div>
+
+                <!-- Últimas Bolas Sorteadas -->
+                <div class="luxury-card recent-card">
+                    <div class="recent-header">
+                        <span>🕒 Últimas Bolas Sorteadas</span>
+                        <span style="font-weight: 500; color: #94a3b8;">Mais recente à esquerda</span>
+                    </div>
+                    <div id="recent-balls-list" class="recent-list">
+                        <span style="font-size: 0.82rem; color: #64748b; font-style: italic;">Nenhuma bola sorteada
+                            ainda.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna Direita (~62%): Painel de Conferência 1 a 75 esticado -->
+            <div class="luxury-card board-card">
+                <div class="board-header">
+                    <h2 class="board-title">PAINEL DE CONFERÊNCIA (1 A 75)</h2>
+                    <div class="board-legend">
+                        <span class="legend-item"><span class="legend-dot" style="background: #ef4444;"></span>
+                            Atual</span>
+                        <span class="legend-item"><span class="legend-dot" style="background: #f59e0b;"></span>
+                            Sorteada</span>
+                        <span class="legend-item"><span class="legend-dot"
+                                style="background: #1e163b; border: 1px solid #475569;"></span> No Globo</span>
+                    </div>
+                </div>
+
+                <div id="master-board" class="master-board-grid">
+                    <!-- Renderizado via JS com 5 linhas (B, I, N, G, O) -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Barra Inferior: Estúdio de Voz do Locutor & Música Instrumental de Fundo -->
+        <div class="studio-bar">
+            <!-- Estúdio de Voz -->
+            <div class="studio-box">
+                <div class="studio-box-header">
+                    <span class="studio-box-title">🎙️ Estúdio de Voz do Locutor</span>
+                    <button type="button" class="btn-mini-gold" onclick="testVoiceNow()">🔊 Testar Voz</button>
+                </div>
+                <div class="studio-controls-row">
+                    <div>
+                        <label for="voice-select" class="field-label">Voz do Sistema / Navegador</label>
+                        <select id="voice-select" class="dark-select">
+                            <option value="">Voz Padrão Português (Brasil)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="voice-style-select" class="field-label">Estilo / Tom do Locutor</label>
+                        <select id="voice-style-select" class="dark-select">
+                            <option value="default">Padrão</option>
+                            <option value="silvio">Locutor Grave (Silvio)</option>
+                            <option value="excited">Animado / Rápido</option>
+                            <option value="chipmunk">Esquilo / Agudo</option>
+                            <option value="robot">Robô Lento</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Player de Música Instrumental de Fundo -->
+            <div class="studio-box">
+                <div class="studio-box-header">
+                    <span class="studio-box-title">🎵 Música de Fundo (Instrumental)</span>
+                    <button type="button" id="btn-music-studio" class="btn-mini-dark" onclick="toggleBgMusic()">▶️ Ligar
+                        Música</button>
+                </div>
+                <div class="studio-controls-row">
+                    <div>
+                        <label for="music-track-select" class="field-label">Faixa Instrumental (Loop)</label>
+                        <select id="music-track-select" class="dark-select" onchange="onTrackChange()">
+                            <option value="samba">1. Samba / Bossa Animada</option>
+                            <option value="jazz">2. Jazz de Cassino / Lounge</option>
+                            <option value="tvshow">3. Suspense Show de TV</option>
+                            <option value="lofi">4. Lo-Fi Tranquilo</option>
+                        </select>
+                    </div>
+                    <div class="volume-wrap">
+                        <div class="volume-top">
+                            <label for="music-volume">Volume (Ducking Auto)</label>
+                            <span id="music-volume-label" style="color: #fcd34d;">35%</span>
+                        </div>
+                        <input type="range" id="music-volume" class="volume-slider" min="0" max="100" value="35"
+                            oninput="setMusicVolume(this.value)">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         ABA 2: CARTELA INTERATIVA NA TELA & IMPRESSÃO EM LOTE A4
+         ===================================================================== -->
+    <section id="view-card" class="subpage-container hidden no-print">
+        <div class="two-col-sub">
+            <div class="luxury-card">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+                    <div>
+                        <div style="font-size: 0.72rem; text-transform: uppercase; color: #fbbf24; font-weight: 800;">
+                            Cartela Interativa</div>
+                        <h2 style="font-size: 1.3rem; font-weight: 900;">Cartela #<span id="desktop-card-id">1001</span>
+                        </h2>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button type="button" class="btn-mini-dark" onclick="clearDesktopCardMarks()">Limpar
+                            Marcações</button>
+                        <button type="button" class="btn-mini-gold" onclick="createNewDesktopCard()">🔄 Nova
+                            Cartela</button>
+                    </div>
+                </div>
+
+                <div class="bingo-card-header-5">
+                    <div class="bingo-card-col-head badge-B">B</div>
+                    <div class="bingo-card-col-head badge-I">I</div>
+                    <div class="bingo-card-col-head badge-N">N</div>
+                    <div class="bingo-card-col-head badge-G">G</div>
+                    <div class="bingo-card-col-head badge-O">O</div>
+                </div>
+
+                <div id="desktop-card-grid" class="bingo-card-grid-5"></div>
+
+                <div
+                    style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: rgba(0,0,0,0.35); padding: 12px; border-radius: 14px;">
+                    <span id="desktop-card-status" style="font-size: 0.84rem; color: #cbd5e1;">Toque nos números para
+                        marcar!</span>
+                    <button type="button" class="btn-celebrate" onclick="triggerBingoCelebration()">🎉 GRITAR
+                        BINGO!</button>
+                </div>
+            </div>
+
+            <div class="luxury-card">
+                <h3 style="font-size: 1.15rem; font-weight: 900; color: #fcd34d; margin-bottom: 6px;">🖨️ Gerador de
+                    Cartelas para Imprimir</h3>
+                <p style="font-size: 0.82rem; color: #94a3b8; line-height: 1.45; margin-bottom: 16px;">
+                    Gere cartelas únicas formatadas automaticamente em folhas A4 (4 cartelas por página) para imprimir e
+                    distribuir na reunião.
+                </p>
+
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div>
+                        <label for="print-mode-select" class="field-label">Tipo de Cartela</label>
+                        <select id="print-mode-select" class="dark-select">
+                            <option value="numbers">Tradicional (Números 1 a 75)</option>
+                            <option value="situacoes">Temática (Situações da Família)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="print-count-select" class="field-label">Quantidade de Cartelas (2 a 20)</label>
+                        <select id="print-count-select" class="dark-select">
+                            <option value="2">2 cartelas</option>
+                            <option value="4" selected>4 cartelas (1 folha A4)</option>
+                            <option value="8">8 cartelas (2 folhas A4)</option>
+                            <option value="12">12 cartelas (3 folhas A4)</option>
+                            <option value="16">16 cartelas (4 folhas A4)</option>
+                            <option value="20">20 cartelas (5 folhas A4)</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="btn-draw-main" style="font-size: 0.95rem; padding: 13px;"
+                        onclick="printGeneratedCards()">
+                        🖨️ Imprimir Cartelas
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         ABA 3: SITUAÇÕES DA FAMÍLIA (PERSONALIZÁVEL)
+         ===================================================================== -->
+    <section id="view-family" class="subpage-container hidden no-print">
+        <div class="two-col-sub">
+            <div class="luxury-card">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h2 style="font-size: 1.15rem; font-weight: 900; color: #fcd34d;">😂 Frases &amp; Situações da
+                        Família</h2>
+                    <button type="button" class="btn-mini-dark" onclick="restoreDefaultSituacoes()">Restaurar
+                        Padrão</button>
+                </div>
+                <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 4px;">
+                    Adicione piadas internas e hábitos dos parentes. Usadas tanto na cartela abaixo quanto no modo
+                    <strong>?modo=situacoes</strong>.
+                </p>
+
+                <form class="phrase-editor-form" onsubmit="handleAddSituacao(event)">
+                    <input type="text" id="new-situacao-input" class="dark-input"
+                        placeholder="Ex: Alguém pediu a senha do Wi-Fi..." maxlength="70">
+                    <button type="submit" class="btn-mini-gold" style="padding: 8px 14px;">+ Adicionar</button>
+                </form>
+
+                <div style="font-size: 0.75rem; color: #cbd5e1; margin-bottom: 6px;">
+                    Total cadastrado: <strong id="situacoes-total" style="color: #fbbf24;">26</strong> frases (mínimo
+                    24)
+                </div>
+
+                <div id="situacoes-list" class="phrases-scroll"></div>
+            </div>
+
+            <div class="luxury-card">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+                    <div>
+                        <h3 style="font-size: 1.15rem; font-weight: 900;">Cartela da Resenha ao Vivo</h3>
+                        <p style="font-size: 0.78rem; color: #94a3b8;">Aconteceu na sala? Toque para marcar!</p>
+                    </div>
+                    <button type="button" class="btn-mini-gold" onclick="buildDesktopSituacoesCard()">🔀 Nova
+                        Cartela</button>
+                </div>
+
+                <div id="desktop-situacoes-grid" class="bingo-card-grid-5"></div>
+
+                <div
+                    style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: rgba(0,0,0,0.35); padding: 12px; border-radius: 14px;">
+                    <span id="desktop-situacoes-status" style="font-size: 0.82rem; color: #cbd5e1;">Complete uma linha,
+                        coluna, diagonal ou cartela cheia!</span>
+                    <button type="button" class="btn-celebrate" onclick="triggerBingoCelebration()">🎉 BINGO!</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         MODAL QR CODE (100% VETORIAL PURO EM JS, ZERO BIBLIOTECA EXTERNA)
+         ===================================================================== -->
+    <div id="qr-modal" class="modal-backdrop hidden no-print">
+        <div class="modal-panel">
+            <button type="button" class="modal-close" onclick="closeQrModal()" title="Fechar">✕</button>
+            <div
+                style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: #fbbf24; font-weight: 800;">
+                Cartelas no Celular</div>
+            <h2 style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 900; margin-top: 2px;">Aponte a
+                Câmera para Jogar!</h2>
+            <p style="font-size: 0.8rem; color: #cbd5e1; margin-top: 4px;">
+                Cada pessoa que escanear recebe uma cartela aleatória única em tela cheia no celular.
+            </p>
+
+            <div class="qr-mode-switch">
+                <button type="button" id="qr-btn-cartela" class="qr-mode-btn active"
+                    onclick="selectQrMode('cartela')">🎱 Cartela Numérica (1-75)</button>
+                <button type="button" id="qr-btn-situacoes" class="qr-mode-btn" onclick="selectQrMode('situacoes')">😂
+                    Situações da Família</button>
+            </div>
+
+            <div class="qr-box-white">
+                <canvas id="qr-canvas" width="240" height="240"></canvas>
+            </div>
+
+            <div class="qr-url-box">
+                <label for="qr-base-input" class="field-label" style="color: #fcd34d;">Link Base (URL)</label>
+                <div class="url-input-row">
+                    <input type="text" id="qr-base-input" class="dark-input" oninput="updateQrPreview()"
+                        placeholder="https://seu-bingo.vercel.app">
+                    <button type="button" class="btn-mini-gold" onclick="copyQrLink()">📋 Copiar Link</button>
+                </div>
+                <div id="qr-target-preview"
+                    style="font-size: 0.72rem; color: #94a3b8; margin-top: 6px; word-break: break-all;"></div>
+                <div id="qr-file-warning" class="file-warning hidden">
+                    ⚠️ Você abriu este arquivo localmente (<code>file://</code>). Para outras pessoas abrirem pelo
+                    celular, basta hospedar este arquivo (como na Vercel ou GitHub Pages) e colar o link acima!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL DE CONFIRMAÇÃO CUSTOMIZADO (SEM window.confirm / alert)
+         ===================================================================== -->
+    <div id="confirm-modal" class="modal-backdrop hidden no-print">
+        <div class="modal-panel" style="max-width: 390px;">
+            <h3 id="confirm-title" style="font-size: 1.2rem; font-weight: 900; color: #fcd34d; margin-bottom: 8px;">
+                Confirmar Ação</h3>
+            <p id="confirm-desc" style="font-size: 0.86rem; color: #cbd5e1; line-height: 1.45; margin-bottom: 18px;">
+            </p>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button type="button" id="confirm-no" class="btn-reset" style="flex: 1;">Cancelar</button>
+                <button type="button" id="confirm-yes" class="btn-draw-main"
+                    style="flex: 1; font-size: 0.88rem; padding: 11px;">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODO MOBILE TELA CHEIA (?modo=cartela ou ?modo=situacoes)
+         ===================================================================== -->
+    <section id="mobile-fullscreen" class="mobile-standalone hidden no-print">
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div class="mobile-top-bar">
+                <div>
+                    <div
+                        style="font-family: var(--font-display); font-weight: 900; font-size: 0.95rem; color: #fcd34d;">
+                        ★ BINGO DA FAMÍLIA</div>
+                    <div id="mobile-card-code" style="font-size: 0.72rem; color: #94a3b8; font-weight: 700;">Cartela
+                        #0000</div>
+                </div>
+                <button type="button" class="btn-mini-gold" onclick="askNewMobileCard()">🔄 Nova Cartela (Próxima
+                    Rodada)</button>
+            </div>
+
+            <input type="text" id="mobile-player-input" class="dark-input" style="font-weight: 700; padding: 10px 12px;"
+                placeholder="✏️ Digite seu nome aqui..." maxlength="30" oninput="persistMobileState()">
+
+            <div id="mobile-bingo-banner" class="mobile-bingo-banner hidden">
+                🎉 BINGO!! VOCÊ COMPLETOU A CARTELA!
+            </div>
+
+            <!-- Cabeçalho B I N G O (apenas para cartela numérica) -->
+            <div id="mobile-bingo-letters" class="bingo-card-header-5" style="margin-bottom: 0;">
+                <div class="bingo-card-col-head badge-B" style="padding: 7px 2px; font-size: 1.2rem;">B</div>
+                <div class="bingo-card-col-head badge-I" style="padding: 7px 2px; font-size: 1.2rem;">I</div>
+                <div class="bingo-card-col-head badge-N" style="padding: 7px 2px; font-size: 1.2rem;">N</div>
+                <div class="bingo-card-col-head badge-G" style="padding: 7px 2px; font-size: 1.2rem;">G</div>
+                <div class="bingo-card-col-head badge-O" style="padding: 7px 2px; font-size: 1.2rem;">O</div>
+            </div>
+
+            <div id="mobile-grid" class="bingo-card-grid-5" style="gap: 6px;"></div>
+        </div>
+
+        <div class="luxury-card" style="padding: 12px; text-align: center;">
+            <div id="mobile-progress-text"
+                style="font-size: 0.8rem; color: #e2e8f0; font-weight: 700; margin-bottom: 8px;">
+                Toque nos quadrados para marcar!
+            </div>
+            <button type="button" class="btn-draw-main" style="font-size: 1rem; padding: 13px;"
+                onclick="triggerBingoCelebration()">
+                🎉 GRITAR BINGO!
+            </button>
+        </div>
+    </section>
+
+    <!-- Container Oculto para Impressão A4 -->
+    <div id="print-area" class="hidden"></div>
+
+    <script>
+        /* =====================================================================
+           1. FRASES PERSONALIZADAS OBRIGATÓRIAS E DICIONÁRIO COMPLETO (1 A 75)
+           ===================================================================== */
+        const NUMBER_PHRASES = {
+            1: "Começou o jogo!",
+            2: "Um patinho na lagoa",
+            3: "Os três mosqueteiros",
+            4: "Pernas da mesa",
+            5: "Cachorro quente",
+            6: "Meia dúzia",
+            7: "Número da sorte!",
+            8: "Biscoito!",
+            9: "Pingo no pé",
+            10: "Craque da rodada! Camisa 10!",
+            11: "Onze patinhos na lagoa",
+            12: "Uma dúzia! Vitamina B12",
+            13: "Se é loko",
+            14: "Doutor da família",
+            15: "Festa de debutante",
+            16: "O leão está solto",
+            17: "O bicho que pula",
+            18: "Maioridade! Já pode dirigir",
+            19: "Sinal de alerta",
+            20: "Vinte buscar!",
+            21: "Vinte e um, jogo de cartas",
+            22: "Dois patinhos na lagoa",
+            23: "Meio caminho andado",
+            24: "Lá ele.",
+            25: "Bodas de prata",
+            26: "Dia de São Nunca",
+            27: "O gato subiu no telhado",
+            28: "Vinte e oito, biscoito",
+            29: "São Pedro",
+            30: "Não minta!",
+            31: "Prepare os fogos, fim do mês",
+            32: "Dentes na boca",
+            33: "Idade de Cristo",
+            34: "Trinta e quatro, sapato",
+            35: "Trinta e cinco, cinto",
+            36: "Três dúzias",
+            37: "Temperatura normal",
+            38: "Calibre pesado",
+            39: "Quase quarenta!",
+            40: "Quarenta, a vida começa agora!",
+            41: "O bom filho à casa torna",
+            42: "A resposta para tudo",
+            43: "Quarenta e três, outra vez",
+            44: "Quarenta e quatro, bico de pato",
+            45: "Fim do primeiro tempo!",
+            46: "Quarenta e seis, chegou a sua vez",
+            47: "Quarenta e sete, canivete",
+            48: "Quatro dúzias",
+            49: "Quase meio século",
+            50: "Meio século! Bodas de ouro",
+            51: "Uma boa ideia!",
+            52: "Cartas do baralho",
+            53: "Cinquenta e três, português",
+            54: "Cinquenta e quatro, prato",
+            55: "Dois cachorros do padre",
+            56: "Cinquenta e seis, xadrez",
+            57: "Cinquenta e sete, tapete",
+            58: "Cinquenta e oito, biscoito",
+            59: "Quase sessenta",
+            60: "Descanso merecido!",
+            61: "Sessenta e um, zum-zum-zum",
+            62: "Sessenta e dois, arroz com feijão",
+            63: "Sessenta e três, freguês",
+            64: "Sessenta e quatro, retrato",
+            65: "Aposentadoria chegando",
+            66: "Meia-meia! Só alegria",
+            67: "Sessenta e sete, chiclete",
+            68: "Sessenta e oito, de novo biscoito",
+            69: "hummmmmm",
+            70: "Setenta... se não conseguir, tenta de novo!",
+            71: "Dona Clotilde, a Bruxa do 71!",
+            72: "Seis dúzias",
+            73: "Setenta e três, última vez",
+            74: "Quase no fim!",
+            75: "Fim da linha! Terminou o globo!"
+        };
+
+        const DEFAULT_SITUACOES = [
+            "Alguém perguntou: 'E os namoradinhos?'",
+            "Tio dormiu no sofá no meio da conversa",
+            "Cachorro latiu para o nada",
+            "Alguém reclamou do trânsito",
+            "Alguém pediu a senha do Wi-Fi",
+            "Repetiram a mesma história de anos atrás",
+            "Alguém pediu para tirar foto em grupo",
+            "Celular tocou no volume máximo",
+            "Alguém disse: 'No meu tempo era diferente'",
+            "Alguém elogiou ou criticou a comida",
+            "Discussão sobre futebol ou novela",
+            "Alguém falou: 'Nossa, como você cresceu!'",
+            "Criança derrubou alguma coisa",
+            "Alguém soltou uma piada de tiozão",
+            "Alguém disse: 'Vou só pegar mais um pouquinho'",
+            "Mostraram foto ou vídeo no celular",
+            "Compararam alguém com outro parente",
+            "Alguém disse: 'Já deu a minha hora' e ficou",
+            "Gargalhada escandalosa na sala",
+            "Alguém perguntou: 'Quem fez esse prato?'",
+            "Procuraram os óculos que estavam na cabeça",
+            "Alguém reclamou que está calor ou frio",
+            "Alguém pediu um cafezinho",
+            "Brinde coletivo com copos para o alto",
+            "Errou o nome de um primo ou sobrinho",
+            "Alguém disse: 'Segunda-feira começo a dieta'"
+        ];
+
+        const LETTER_META = {
+            B: { min: 1, max: 15, color: "#f43f5e" },
+            I: { min: 16, max: 30, color: "#f59e0b" },
+            N: { min: 31, max: 45, color: "#10b981" },
+            G: { min: 46, max: 60, color: "#0ea5e9" },
+            O: { min: 61, max: 75, color: "#a855f7" }
+        };
+
+        /* =====================================================================
+           2. ESTADO GLOBAL DA APLICAÇÃO
+           ===================================================================== */
+        let drawnNumbers = [];
+        let isSpinning = false;
+        let voiceEnabled = true;
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        // Vozes
+        let voicesList = [];
+        const VOICE_PRESETS = {
+            default: { pitch: 1.0, rate: 1.04 },
+            silvio: { pitch: 0.72, rate: 0.94 },
+            excited: { pitch: 1.15, rate: 1.24 },
+            chipmunk: { pitch: 1.65, rate: 1.15 },
+            robot: { pitch: 0.55, rate: 0.82 }
+        };
+
+        // Música Instrumental Web Audio API
+        let musicPlaying = false;
+        let musicInterval = null;
+        let musicStep = 0;
+        let musicGainNode = null;
+        let musicVolume = 0.35;
+        let isDucking = false;
+
+        // Cartela Desktop & Situações
+        let desktopCardMatrix = [];
+        let desktopMarked = new Set(["2-2"]);
+        let situacoesPool = [...DEFAULT_SITUACOES];
+        let desktopSituacoesItems = [];
+        let desktopSituacoesMarked = new Set(["2-2"]);
+
+        // QR Code & Mobile Standalone
+        let qrMode = "cartela";
+        let mobileMode = null;
+        let mobileState = {
+            id: 1000,
+            name: "",
+            matrix: [],
+            situacoes: [],
+            marked: ["2-2"],
+            celebrated: false
+        };
+
+        /* =====================================================================
+           3. ÁUDIO SINTETIZADO (EFEITOS SONOROS + MÚSICA INSTRUMENTAL + DUCKING)
+           ===================================================================== */
+        function getAudioContext() {
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioCtx = new Ctx();
+            }
+            if (audioCtx && audioCtx.state === "suspended") {
+                audioCtx.resume().catch(() => { });
+            }
+            return audioCtx;
+        }
+
+        function playTone(freq, type, duration, delay = 0, vol = 0.16) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+                gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(ctx.currentTime + delay);
+                osc.stop(ctx.currentTime + delay + duration + 0.02);
+            } catch (e) { }
+        }
+
+        function playSpinFx() {
+            for (let i = 0; i < 8; i++) {
+                playTone(230 + i * 48, "triangle", 0.07, i * 0.065, 0.12);
+            }
+        }
+
+        function playPopFx() {
+            playTone(523.25, "sine", 0.14, 0, 0.2);
+            playTone(659.25, "sine", 0.14, 0.08, 0.2);
+            playTone(783.99, "triangle", 0.32, 0.16, 0.24);
+        }
+
+        function playMarkFx(active) {
+            if (active) {
+                playTone(587.33, "sine", 0.08, 0, 0.14);
+                playTone(880, "sine", 0.11, 0.05, 0.14);
+            } else {
+                playTone(392, "sine", 0.08, 0, 0.1);
+            }
+        }
+
+        function playBingoFanfare() {
+            const seq = [
+                { f: 523.25, d: 0.00, l: 0.14 },
+                { f: 659.25, d: 0.12, l: 0.14 },
+                { f: 783.99, d: 0.24, l: 0.14 },
+                { f: 1046.5, d: 0.36, l: 0.40 },
+                { f: 783.99, d: 0.54, l: 0.14 },
+                { f: 1046.5, d: 0.68, l: 0.65 }
+            ];
+            seq.forEach(n => playTone(n.f, "triangle", n.l, n.d, 0.25));
+        }
+
+        function ensureMusicGain() {
+            const ctx = getAudioContext();
+            if (!ctx) return null;
+            if (!musicGainNode) {
+                musicGainNode = ctx.createGain();
+                musicGainNode.gain.setValueAtTime(musicVolume * 0.3, ctx.currentTime);
+                musicGainNode.connect(ctx.destination);
+            }
+            return musicGainNode;
+        }
+
+        function applyMusicDucking(duck) {
+            isDucking = duck;
+            if (!musicGainNode || !audioCtx) return;
+            const target = (musicVolume * 0.3) * (duck ? 0.25 : 1.0);
+            try {
+                musicGainNode.gain.cancelScheduledValues(audioCtx.currentTime);
+                musicGainNode.gain.setTargetAtTime(target, audioCtx.currentTime, 0.1);
+            } catch (e) { }
+        }
+
+        function playMusicNote(freq, type, dur, vol = 0.24) {
+            if (!musicPlaying || !audioCtx || !musicGainNode) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                g.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                g.gain.linearRampToValueAtTime(vol, audioCtx.currentTime + 0.02);
+                g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+                osc.connect(g);
+                g.connect(musicGainNode);
+                osc.start(audioCtx.currentTime);
+                osc.stop(audioCtx.currentTime + dur + 0.02);
+            } catch (e) { }
+        }
+
+        function playMusicBeat(hiHat) {
+            if (!musicPlaying || !audioCtx || !musicGainNode) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                osc.type = "triangle";
+                osc.frequency.setValueAtTime(hiHat ? 920 : 135, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(hiHat ? 280 : 45, audioCtx.currentTime + 0.06);
+                g.gain.setValueAtTime(hiHat ? 0.08 : 0.2, audioCtx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.07);
+                osc.connect(g);
+                g.connect(musicGainNode);
+                osc.start(audioCtx.currentTime);
+                osc.stop(audioCtx.currentTime + 0.08);
+            } catch (e) { }
+        }
+
+        function tickMusicSequencer() {
+            if (!musicPlaying) return;
+            const track = document.getElementById("music-track-select")?.value || "samba";
+            const s = musicStep % 16;
+
+            if (track === "samba") {
+                const bass = [130.81, 0, 196.0, 130.81, 110.0, 0, 164.81, 110.0, 146.83, 0, 220.0, 146.83, 196.0, 0, 146.83, 196.0];
+                const chords = {
+                    0: [329.63, 392.0, 493.88],
+                    3: [329.63, 392.0, 493.88],
+                    4: [277.18, 329.63, 392.0],
+                    7: [277.18, 329.63, 392.0],
+                    8: [261.63, 329.63, 392.0],
+                    11: [261.63, 329.63, 392.0],
+                    12: [246.94, 349.23, 440.0],
+                    14: [246.94, 349.23, 440.0]
+                };
+                if (bass[s]) playMusicNote(bass[s], "sine", 0.22, 0.34);
+                if (chords[s]) chords[s].forEach(f => playMusicNote(f, "triangle", 0.2, 0.14));
+                if (s % 2 === 0) playMusicBeat(true);
+                if (s % 4 === 0 || s % 4 === 3) playMusicBeat(false);
+            } else if (track === "jazz") {
+                const walk = [130.81, 164.81, 196.0, 220.0, 146.83, 174.61, 220.0, 246.94, 196.0, 246.94, 293.66, 329.63, 130.81, 196.0, 164.81, 146.83];
+                const pads = {
+                    0: [261.63, 329.63, 392.0, 493.88],
+                    4: [293.66, 349.23, 440.0, 523.25],
+                    8: [246.94, 349.23, 392.0, 493.88],
+                    12: [261.63, 329.63, 440.0, 493.88]
+                };
+                playMusicNote(walk[s], "sine", 0.32, 0.3);
+                if (pads[s]) pads[s].forEach(f => playMusicNote(f, "sine", 0.8, 0.13));
+                if (s % 2 === 1) playMusicBeat(true);
+            } else if (track === "tvshow") {
+                const bass = [110.0, 110.0, 130.81, 110.0, 146.83, 110.0, 130.81, 164.81, 110.0, 110.0, 130.81, 110.0, 155.56, 146.83, 130.81, 123.47];
+                playMusicNote(bass[s], "sawtooth", 0.17, 0.13);
+                if (s % 4 === 0) {
+                    playMusicNote(440.0, "triangle", 0.32, 0.14);
+                    playMusicNote(523.25, "triangle", 0.32, 0.12);
+                    playMusicBeat(false);
+                }
+                if (s % 2 === 0) playMusicBeat(true);
+            } else {
+                const lofi = {
+                    0: [261.63, 329.63, 392.0, 493.88],
+                    8: [220.0, 261.63, 329.63, 392.0]
+                };
+                if (lofi[s]) lofi[s].forEach(f => playMusicNote(f, "sine", 1.3, 0.15));
+                if (s === 0 || s === 6 || s === 8 || s === 14) playMusicBeat(false);
+                if (s === 4 || s === 12) playMusicBeat(true);
+            }
+            musicStep++;
+        }
+
+        function startMusicLoop() {
+            if (musicInterval) clearInterval(musicInterval);
+            const track = document.getElementById("music-track-select")?.value || "samba";
+            const tempo = track === "lofi" ? 340 : track === "jazz" ? 305 : track === "tvshow" ? 225 : 245;
+            tickMusicSequencer();
+            musicInterval = setInterval(tickMusicSequencer, tempo);
+        }
+
+        function toggleBgMusic() {
+            musicPlaying = !musicPlaying;
+            const topBtn = document.getElementById("btn-music-top");
+            const studioBtn = document.getElementById("btn-music-studio");
+
+            if (musicPlaying) {
+                ensureMusicGain();
+                applyMusicDucking(isDucking);
+                musicStep = 0;
+                startMusicLoop();
+                if (topBtn) {
+                    topBtn.classList.add("on");
+                    topBtn.textContent = "🎵 Música: ON";
+                }
+                if (studioBtn) {
+                    studioBtn.classList.add("playing");
+                    studioBtn.textContent = "⏸️ Pausar Música";
+                }
+                showToast("🎵 Música instrumental ativada!");
+            } else {
+                if (musicInterval) clearInterval(musicInterval);
+                musicInterval = null;
+                if (topBtn) {
+                    topBtn.classList.remove("on");
+                    topBtn.textContent = "🎵 Música: OFF";
+                }
+                if (studioBtn) {
+                    studioBtn.classList.remove("playing");
+                    studioBtn.textContent = "▶️ Ligar Música";
+                }
+            }
+        }
+
+        function onTrackChange() {
+            if (musicPlaying) {
+                musicStep = 0;
+                startMusicLoop();
+            }
+        }
+
+        function setMusicVolume(val) {
+            const num = Math.max(0, Math.min(100, Number(val)));
+            musicVolume = num / 100;
+            const lbl = document.getElementById("music-volume-label");
+            if (lbl) lbl.textContent = num + "%";
+            if (musicGainNode && audioCtx) {
+                const target = (musicVolume * 0.3) * (isDucking ? 0.25 : 1.0);
+                musicGainNode.gain.setTargetAtTime(target, audioCtx.currentTime, 0.05);
+            }
+        }
+
+        /* =====================================================================
+           4. ESTÚDIO DE VOZ DO LOCUTOR (WEB SPEECH API)
+           ===================================================================== */
+        function loadVoices() {
+            if (!("speechSynthesis" in window)) return;
+            const select = document.getElementById("voice-select");
+            if (!select) return;
+
+            const raw = window.speechSynthesis.getVoices();
+            if (!raw || !raw.length) return;
+
+            const prev = select.value;
+            voicesList = [...raw].sort((a, b) => {
+                const aPt = a.lang.toLowerCase().startsWith("pt");
+                const bPt = b.lang.toLowerCase().startsWith("pt");
+                if (aPt && !bPt) return -1;
+                if (!aPt && bPt) return 1;
+                return a.name.localeCompare(b.name);
+            });
+
+            select.innerHTML = "";
+            voicesList.forEach((v, idx) => {
+                const opt = document.createElement("option");
+                opt.value = String(idx);
+                opt.textContent = `${v.name.replace(/Microsoft\s+|Google\s+/gi, "")} (${v.lang})`;
+                select.appendChild(opt);
+            });
+
+            if (prev !== "" && voicesList[Number(prev)]) {
+                select.value = prev;
+            }
+        }
+
+        function speakText(text, force = false) {
+            if ((!voiceEnabled && !force) || !("speechSynthesis" in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                const vSel = document.getElementById("voice-select");
+                if (vSel && vSel.value !== "" && voicesList[Number(vSel.value)]) {
+                    utter.voice = voicesList[Number(vSel.value)];
+                    utter.lang = utter.voice.lang || "pt-BR";
+                } else {
+                    utter.lang = "pt-BR";
+                }
+
+                const styleKey = document.getElementById("voice-style-select")?.value || "default";
+                const preset = VOICE_PRESETS[styleKey] || VOICE_PRESETS.default;
+                utter.pitch = preset.pitch;
+                utter.rate = preset.rate;
+
+                utter.onstart = () => applyMusicDucking(true);
+                utter.onend = () => applyMusicDucking(false);
+                utter.onerror = () => applyMusicDucking(false);
+
+                window.speechSynthesis.speak(utter);
+            } catch (e) {
+                applyMusicDucking(false);
+            }
+        }
+
+        function testVoiceNow() {
+            const samples = [
+                "Atenção família! Letra I, número 22! Dois patinhos na lagoa!",
+                "Olha a pedra boa saindo do globo: Letra N, número 69! hummmmmm!",
+                "Segura a emoção! Letra I, número 24! Lá ele!"
+            ];
+            const text = samples[Math.floor(Math.random() * samples.length)];
+            speakText(text, true);
+            showToast("🔊 Testando voz e estilo do locutor...");
+        }
+
+        function toggleVoice() {
+            voiceEnabled = !voiceEnabled;
+            const btn = document.getElementById("btn-voice-top");
+            if (voiceEnabled) {
+                btn.classList.add("on");
+                btn.textContent = "🎙️ Locutor: ON";
+                showToast("🎙️ Locutor ativado!");
+            } else {
+                window.speechSynthesis?.cancel();
+                applyMusicDucking(false);
+                btn.classList.remove("on");
+                btn.textContent = "🎙️ Locutor: OFF";
+                showToast("🎙️ Locutor silenciado.");
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById("btn-sound-top");
+            if (soundEnabled) {
+                btn.classList.add("on");
+                btn.textContent = "🔊 Sons: ON";
+                playTone(660, "sine", 0.12, 0, 0.14);
+            } else {
+                btn.classList.remove("on");
+                btn.textContent = "🔊 Sons: OFF";
+            }
+        }
+
+        /* =====================================================================
+           5. PAINEL DE CONFERÊNCIA (1 A 75) E LÓGICA DO GLOBO
+           ===================================================================== */
+        function getLetterForNumber(num) {
+            if (num <= 15) return "B";
+            if (num <= 30) return "I";
+            if (num <= 45) return "N";
+            if (num <= 60) return "G";
+            return "O";
+        }
+
+        function renderMasterBoard() {
+            const board = document.getElementById("master-board");
+            if (!board) return;
+            board.innerHTML = "";
+            const latest = drawnNumbers.length ? drawnNumbers[drawnNumbers.length - 1] : null;
+            const letters = ["B", "I", "N", "G", "O"];
+
+            letters.forEach(letter => {
+                const row = document.createElement("div");
+                row.className = "board-row";
+
+                const badge = document.createElement("div");
+                badge.className = `row-letter-badge badge-${letter}`;
+                badge.textContent = letter;
+                row.appendChild(badge);
+
+                const { min, max } = LETTER_META[letter];
+                for (let n = min; n <= max; n++) {
+                    const cell = document.createElement("div");
+                    cell.className = "board-num-cell";
+                    if (n === latest) {
+                        cell.classList.add("latest");
+                    } else if (drawnNumbers.includes(n)) {
+                        cell.classList.add("drawn");
+                    }
+                    cell.textContent = n;
+                    row.appendChild(cell);
+                }
+
+                board.appendChild(row);
+            });
+
+            const countEl = document.getElementById("drawn-count");
+            if (countEl) countEl.textContent = drawnNumbers.length;
+            renderRecentBalls();
+        }
+
+        function renderRecentBalls() {
+            const list = document.getElementById("recent-balls-list");
+            if (!list) return;
+            if (!drawnNumbers.length) {
+                list.innerHTML = `<span style="font-size: 0.82rem; color: #64748b; font-style: italic;">Nenhuma bola sorteada ainda.</span>`;
+                return;
+            }
+
+            const recent = [...drawnNumbers].reverse().slice(0, 6);
+            list.innerHTML = recent.map(num => {
+                const letter = getLetterForNumber(num);
+                const color = LETTER_META[letter].color;
+                return `
+                    <div class="mini-ball" style="--ring-color: ${color};">
+                        <span>${letter}</span>
+                        <span>${num}</span>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function drawNextBall() {
+            if (isSpinning) return;
+            if (drawnNumbers.length >= 75) {
+                showToast("Todas as 75 bolas já foram sorteadas!");
+                return;
+            }
+
+            const available = [];
+            for (let i = 1; i <= 75; i++) {
+                if (!drawnNumbers.includes(i)) available.push(i);
+            }
+
+            isSpinning = true;
+            const btnDraw = document.getElementById("btn-draw");
+            const ball3d = document.getElementById("ball-3d");
+            const ballRing = document.getElementById("ball-ring");
+            const letterEl = document.getElementById("ball-letter");
+            const numberEl = document.getElementById("ball-number");
+            const phraseEl = document.getElementById("ball-phrase");
+            const subEl = document.getElementById("ball-subinfo");
+
+            if (btnDraw) btnDraw.disabled = true;
+            ball3d.classList.remove("popped");
+            ball3d.classList.add("spinning");
+            phraseEl.textContent = "Girando o globo...";
+            subEl.textContent = "Preparando a próxima pedra...";
+            playSpinFx();
+
+            let ticks = 0;
+            const shuffleInterval = setInterval(() => {
+                const fakeNum = available[Math.floor(Math.random() * available.length)];
+                const fakeLetter = getLetterForNumber(fakeNum);
+                ballRing.style.setProperty("--ring-color", LETTER_META[fakeLetter].color);
+                letterEl.textContent = fakeLetter;
+                numberEl.textContent = fakeNum;
+                ticks++;
+
+                if (ticks >= 10) {
+                    clearInterval(shuffleInterval);
+                    const chosen = available[Math.floor(Math.random() * available.length)];
+                    const chosenLetter = getLetterForNumber(chosen);
+                    const ringColor = LETTER_META[chosenLetter].color;
+                    const phrase = NUMBER_PHRASES[chosen] || `Número ${chosen}`;
+
+                    drawnNumbers.push(chosen);
+                    ball3d.classList.remove("spinning");
+                    void ball3d.offsetWidth;
+                    ball3d.classList.add("popped");
+
+                    ballRing.style.setProperty("--ring-color", ringColor);
+                    letterEl.textContent = chosenLetter;
+                    numberEl.textContent = chosen;
+                    phraseEl.textContent = `"${phrase}"`;
+                    subEl.textContent = `Letra ${chosenLetter} — Número ${chosen}`;
+
+                    playPopFx();
+                    renderMasterBoard();
+
+                    // Narra exatamente a letra, número e a frase personalizada
+                    speakText(`Letra ${chosenLetter}, número ${chosen}. ${phrase}`);
+
+                    isSpinning = false;
+                    if (btnDraw) btnDraw.disabled = false;
+                }
+            }, 60);
+        }
+
+        function setGoal(label, btn) {
+            document.getElementById("round-goal-label").textContent = label;
+            document.querySelectorAll(".goal-chip").forEach(c => c.classList.remove("active"));
+            if (btn) btn.classList.add("active");
+            showToast(`Objetivo da rodada: ${label}`);
+        }
+
+        function askResetGame() {
+            openConfirm(
+                "Iniciar Nova Partida?",
+                "Isso vai zerar todas as bolas sorteadas no globo e limpar o painel de 1 a 75.",
+                () => {
+                    drawnNumbers = [];
+                    const ballRing = document.getElementById("ball-ring");
+                    ballRing.style.setProperty("--ring-color", "#f59e0b");
+                    document.getElementById("ball-letter").textContent = "BINGO";
+                    document.getElementById("ball-number").textContent = "★";
+                    document.getElementById("ball-phrase").textContent = "Pronto para começar o show!";
+                    document.getElementById("ball-subinfo").textContent = 'Clique em "SORTEAR BOLA" ou pressione ESPAÇO';
+                    renderMasterBoard();
+                    showToast("🔄 Nova partida iniciada! Globo zerado.");
+                }
+            );
+        }
+
+        /* =====================================================================
+           6. GERADOR DE CARTELAS (NÚMEROS E SITUAÇÕES) + IMPRESSÃO A4
+           ===================================================================== */
+        function generateBingoMatrix() {
+            const cols = [
+                pickRandomRange(1, 15, 5),
+                pickRandomRange(16, 30, 5),
+                pickRandomRange(31, 45, 5),
+                pickRandomRange(46, 60, 5),
+                pickRandomRange(61, 75, 5)
+            ];
+            const matrix = [];
+            for (let r = 0; r < 5; r++) {
+                const row = [];
+                for (let c = 0; c < 5; c++) {
+                    row.push(r === 2 && c === 2 ? "FREE" : cols[c][r]);
+                }
+                matrix.push(row);
+            }
+            return matrix;
+        }
+
+        function pickRandomRange(min, max, count) {
+            const pool = [];
+            for (let i = min; i <= max; i++) pool.push(i);
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            return pool.slice(0, count);
+        }
+
+        function checkWinLines(markedSet) {
+            let lines = 0;
+            for (let i = 0; i < 5; i++) {
+                let rowOk = true, colOk = true;
+                for (let j = 0; j < 5; j++) {
+                    if (!markedSet.has(`${i}-${j}`)) rowOk = false;
+                    if (!markedSet.has(`${j}-${i}`)) colOk = false;
+                }
+                if (rowOk) lines++;
+                if (colOk) lines++;
+            }
+            let d1 = true, d2 = true;
+            for (let i = 0; i < 5; i++) {
+                if (!markedSet.has(`${i}-${i}`)) d1 = false;
+                if (!markedSet.has(`${i}-${4 - i}`)) d2 = false;
+            }
+            if (d1) lines++;
+            if (d2) lines++;
+            return { lines, full: markedSet.size === 25 };
+        }
+
+        function createNewDesktopCard() {
+            desktopCardMatrix = generateBingoMatrix();
+            desktopMarked = new Set(["2-2"]);
+            document.getElementById("desktop-card-id").textContent = Math.floor(1000 + Math.random() * 9000);
+            renderDesktopCard();
+        }
+
+        function clearDesktopCardMarks() {
+            desktopMarked = new Set(["2-2"]);
+            renderDesktopCard();
+        }
+
+        function renderDesktopCard() {
+            const grid = document.getElementById("desktop-card-grid");
+            if (!grid) return;
+            grid.innerHTML = "";
+
+            for (let r = 0; r < 5; r++) {
+                for (let c = 0; c < 5; c++) {
+                    const key = `${r}-${c}`;
+                    const val = desktopCardMatrix[r][c];
+                    const tile = document.createElement("button");
+                    tile.type = "button";
+                    tile.className = "card-tile";
+
+                    if (val === "FREE") {
+                        tile.classList.add("free");
+                        tile.innerHTML = `<span>★</span><span style="font-size:0.65rem;">LIVRE</span>`;
+                    } else {
+                        if (desktopMarked.has(key)) tile.classList.add("marked");
+                        tile.textContent = val;
+                        tile.onclick = () => {
+                            if (desktopMarked.has(key)) {
+                                desktopMarked.delete(key);
+                                playMarkFx(false);
+                            } else {
+                                desktopMarked.add(key);
+                                playMarkFx(true);
+                            }
+                            renderDesktopCard();
+                        };
+                    }
+                    grid.appendChild(tile);
+                }
+            }
+
+            const { lines, full } = checkWinLines(desktopMarked);
+            const status = document.getElementById("desktop-card-status");
+            if (full) {
+                status.innerHTML = `<strong style="color: #fcd34d;">🏆 CARTELA CHEIA! Aperte GRITAR BINGO!</strong>`;
+            } else if (lines > 0) {
+                status.innerHTML = `<strong style="color: #34d399;">🔥 ${lines} linha(s)/diagonal completa(s)!</strong>`;
+            } else {
+                status.textContent = `Marcados: ${desktopMarked.size} de 25 espaços.`;
+            }
+        }
+
+        /* Situações da Família */
+        function renderSituacoesList() {
+            const list = document.getElementById("situacoes-list");
+            const total = document.getElementById("situacoes-total");
+            if (total) total.textContent = situacoesPool.length;
+            if (!list) return;
+
+            list.innerHTML = situacoesPool.map((text, idx) => `
+                <div class="phrase-item">
+                    <span>${idx + 1}. ${escapeHtml(text)}</span>
+                    <button type="button" class="btn-del-phrase" onclick="removeSituacao(${idx})" title="Remover">✕</button>
+                </div>
+            `).join("");
+        }
+
+        function handleAddSituacao(e) {
+            e.preventDefault();
+            const input = document.getElementById("new-situacao-input");
+            const val = input.value.trim();
+            if (!val) return;
+            situacoesPool.unshift(val);
+            input.value = "";
+            renderSituacoesList();
+            buildDesktopSituacoesCard();
+            showToast("✅ Nova situação adicionada!");
+        }
+
+        function removeSituacao(idx) {
+            if (situacoesPool.length <= 24) {
+                showToast("⚠️ Mantenha pelo menos 24 situações para preencher a cartela.");
+                return;
+            }
+            situacoesPool.splice(idx, 1);
+            renderSituacoesList();
+            buildDesktopSituacoesCard();
+        }
+
+        function restoreDefaultSituacoes() {
+            situacoesPool = [...DEFAULT_SITUACOES];
+            renderSituacoesList();
+            buildDesktopSituacoesCard();
+            showToast("🔄 Frases padrão restauradas!");
+        }
+
+        function buildDesktopSituacoesCard() {
+            desktopSituacoesItems = [...situacoesPool].sort(() => Math.random() - 0.5).slice(0, 24);
+            desktopSituacoesMarked = new Set(["2-2"]);
+            renderDesktopSituacoesCard();
+        }
+
+        function renderDesktopSituacoesCard() {
+            const grid = document.getElementById("desktop-situacoes-grid");
+            if (!grid) return;
+            grid.innerHTML = "";
+            let idx = 0;
+
+            for (let r = 0; r < 5; r++) {
+                for (let c = 0; c < 5; c++) {
+                    const key = `${r}-${c}`;
+                    const tile = document.createElement("button");
+                    tile.type = "button";
+                    tile.className = "card-tile phrase-tile";
+
+                    if (r === 2 && c === 2) {
+                        tile.classList.add("free");
+                        tile.innerHTML = `<span style="font-size:1.2rem;">★</span><span>LIVRE</span>`;
+                    } else {
+                        const phrase = desktopSituacoesItems[idx++] || "";
+                        if (desktopSituacoesMarked.has(key)) tile.classList.add("marked");
+                        tile.textContent = phrase;
+                        tile.onclick = () => {
+                            if (desktopSituacoesMarked.has(key)) {
+                                desktopSituacoesMarked.delete(key);
+                                playMarkFx(false);
+                            } else {
+                                desktopSituacoesMarked.add(key);
+                                playMarkFx(true);
+                            }
+                            renderDesktopSituacoesCard();
+                        };
+                    }
+                    grid.appendChild(tile);
+                }
+            }
+        }
+
+        /* Impressão A4 */
+        function printGeneratedCards() {
+            const mode = document.getElementById("print-mode-select").value;
+            const qty = Number(document.getElementById("print-count-select").value) || 4;
+            const printArea = document.getElementById("print-area");
+            printArea.innerHTML = "";
+
+            for (let i = 0; i < qty; i += 4) {
+                const sheet = document.createElement("div");
+                sheet.className = "print-sheet";
+
+                for (let c = 0; c < 4 && (i + c) < qty; c++) {
+                    const cardNum = i + c + 1;
+                    const cardDiv = document.createElement("div");
+                    cardDiv.className = "print-card";
+
+                    if (mode === "numbers") {
+                        const matrix = generateBingoMatrix();
+                        let cellsHtml = ["B", "I", "N", "G", "O"].map(l => `<div class="print-cell head">${l}</div>`).join("");
+                        for (let r = 0; r < 5; r++) {
+                            for (let col = 0; col < 5; col++) {
+                                const val = matrix[r][col] === "FREE" ? "★ LIVRE" : matrix[r][col];
+                                cellsHtml += `<div class="print-cell">${val}</div>`;
+                            }
+                        }
+                        cardDiv.innerHTML = `
+                            <div class="print-card-title">★ BINGO SHOW DA FAMÍLIA — Cartela #${100 + cardNum}</div>
+                            <div class="print-grid">${cellsHtml}</div>
+                        `;
+                    } else {
+                        const items = [...situacoesPool].sort(() => Math.random() - 0.5).slice(0, 24);
+                        let cursor = 0;
+                        let cellsHtml = "";
+                        for (let r = 0; r < 5; r++) {
+                            for (let col = 0; col < 5; col++) {
+                                if (r === 2 && col === 2) {
+                                    cellsHtml += `<div class="print-cell">★ LIVRE</div>`;
+                                } else {
+                                    cellsHtml += `<div class="print-cell phrase">${escapeHtml(items[cursor++] || "")}</div>`;
+                                }
+                            }
+                        }
+                        cardDiv.innerHTML = `
+                            <div class="print-card-title">😂 BINGO DA FAMÍLIA — Cartela #${100 + cardNum}</div>
+                            <div class="print-grid">${cellsHtml}</div>
+                        `;
+                    }
+                    sheet.appendChild(cardDiv);
+                }
+                printArea.appendChild(sheet);
+            }
+
+            window.print();
+        }
+
+        /* =====================================================================
+           7. GERADOR DE QR CODE 100% EM JAVASCRIPT PURO (SEM CDN EXTERNO)
+           Implementação ISO/IEC 18004 completa (Versões 1 a 10, Nível L,
+           Byte Mode UTF-8, Reed-Solomon multi-bloco e seleção de máscara)
+           ===================================================================== */
+        const PureQRCode = (function () {
+            const EXP_TABLE = new Array(256);
+            const LOG_TABLE = new Array(256);
+            for (let i = 0; i < 8; i++) EXP_TABLE[i] = 1 << i;
+            for (let i = 8; i < 256; i++) {
+                EXP_TABLE[i] = EXP_TABLE[i - 4] ^ EXP_TABLE[i - 5] ^ EXP_TABLE[i - 6] ^ EXP_TABLE[i - 8];
+            }
+            for (let i = 0; i < 255; i++) LOG_TABLE[EXP_TABLE[i]] = i;
+
+            function glog(n) {
+                if (n < 1) throw new Error("glog(" + n + ")");
+                return LOG_TABLE[n];
+            }
+            function gexp(n) {
+                while (n < 0) n += 255;
+                while (n >= 255) n -= 255;
+                return EXP_TABLE[n];
+            }
+
+            function polyMultiply(p1, p2) {
+                const res = new Array(p1.length + p2.length - 1).fill(0);
+                for (let i = 0; i < p1.length; i++) {
+                    if (p1[i] === 0) continue;
+                    for (let j = 0; j < p2.length; j++) {
+                        if (p2[j] === 0) continue;
+                        res[i + j] ^= gexp(glog(p1[i]) + glog(p2[j]));
+                    }
+                }
+                return res;
+            }
+
+            function polyMod(dividend, divisor) {
+                const res = dividend.slice();
+                const steps = dividend.length - divisor.length + 1;
+                for (let i = 0; i < steps; i++) {
+                    const coef = res[i];
+                    if (coef !== 0) {
+                        const logCoef = glog(coef);
+                        for (let j = 0; j < divisor.length; j++) {
+                            if (divisor[j] !== 0) {
+                                res[i + j] ^= gexp(glog(divisor[j]) + logCoef);
+                            }
+                        }
+                    }
+                }
+                return res.slice(steps);
+            }
+
+            function getRSGenerator(ecCount) {
+                let poly = [1];
+                for (let i = 0; i < ecCount; i++) {
+                    poly = polyMultiply(poly, [1, gexp(i)]);
+                }
+                return poly;
+            }
+
+            // Tabelas ISO/IEC 18004 para Versões 1 a 10 Nível L (capacidade até 271 bytes)
+            // blocks: [[count, totalCodewordsPerBlock, dataCodewordsPerBlock], ...]
+            const VERSION_INFO = {
+                1: { data: 19, blocks: [[1, 26, 19]], align: [] },
+                2: { data: 34, blocks: [[1, 44, 34]], align: [6, 18] },
+                3: { data: 55, blocks: [[1, 70, 55]], align: [6, 22] },
+                4: { data: 80, blocks: [[1, 100, 80]], align: [6, 26] },
+                5: { data: 108, blocks: [[1, 134, 108]], align: [6, 30] },
+                6: { data: 136, blocks: [[2, 86, 68]], align: [6, 34] },
+                7: { data: 156, blocks: [[2, 98, 78]], align: [6, 22, 38] },
+                8: { data: 194, blocks: [[2, 121, 97]], align: [6, 24, 42] },
+                9: { data: 232, blocks: [[2, 146, 116]], align: [6, 26, 46] },
+                10: { data: 274, blocks: [[2, 86, 68], [2, 87, 69]], align: [6, 28, 50] }
+            };
+
+            function toUtf8Bytes(text) {
+                if (typeof TextEncoder !== "undefined") {
+                    return Array.from(new TextEncoder().encode(text));
+                }
+                const bytes = [];
+                for (let i = 0; i < text.length; i++) {
+                    let c = text.charCodeAt(i);
+                    if (c < 0x80) {
+                        bytes.push(c);
+                    } else if (c < 0x800) {
+                        bytes.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
+                    } else {
+                        bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+                    }
+                }
+                return bytes;
+            }
+
+            function getBCHFormat(maskPattern) {
+                // EC Level L = 01 (binário)
+                const data = (1 << 3) | maskPattern;
+                let rem = data << 10;
+                const poly = 0x537;
+                for (let i = 14; i >= 10; i--) {
+                    if ((rem >>> i) & 1) rem ^= poly << (i - 10);
+                }
+                return ((data << 10) | rem) ^ 0x5412;
+            }
+
+            function getBCHVersion(version) {
+                let rem = version << 12;
+                const poly = 0x1f25;
+                for (let i = 17; i >= 12; i--) {
+                    if ((rem >>> i) & 1) rem ^= poly << (i - 12);
+                }
+                return (version << 12) | rem;
+            }
+
+            function encodeData(text) {
+                const bytes = toUtf8Bytes(text);
+
+                let version = 10;
+                for (let v = 1; v <= 10; v++) {
+                    const countBits = v < 10 ? 8 : 16;
+                    const overheadBytes = Math.ceil((4 + countBits) / 8);
+                    if (bytes.length + overheadBytes <= VERSION_INFO[v].data) {
+                        version = v;
+                        break;
+                    }
+                }
+
+                const info = VERSION_INFO[version];
+                const countBits = version < 10 ? 8 : 16;
+                const maxDataBytes = info.data;
+                const maxPayload = maxDataBytes - Math.ceil((4 + countBits) / 8);
+                const clipped = bytes.slice(0, maxPayload);
+
+                const bits = [];
+                const pushBits = (val, len) => {
+                    for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+                };
+
+                pushBits(4, 4); // Modo Byte (0100)
+                pushBits(clipped.length, countBits);
+                clipped.forEach(b => pushBits(b, 8));
+                pushBits(0, Math.min(4, maxDataBytes * 8 - bits.length));
+                while (bits.length % 8 !== 0) bits.push(0);
+
+                const codewords = [];
+                for (let i = 0; i < bits.length; i += 8) {
+                    let b = 0;
+                    for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+                    codewords.push(b);
+                }
+
+                const pads = [0xec, 0x11];
+                let padIdx = 0;
+                while (codewords.length < maxDataBytes) {
+                    codewords.push(pads[padIdx % 2]);
+                    padIdx++;
+                }
+
+                // Divide em blocos e calcula Reed-Solomon com interleaving
+                const dataBlocks = [];
+                const ecBlocks = [];
+                let offset = 0;
+                let maxDc = 0;
+                let maxEc = 0;
+
+                for (const [count, totalCount, dataCount] of info.blocks) {
+                    const ecCount = totalCount - dataCount;
+                    const gen = getRSGenerator(ecCount);
+                    maxDc = Math.max(maxDc, dataCount);
+                    maxEc = Math.max(maxEc, ecCount);
+                    for (let b = 0; b < count; b++) {
+                        const dc = codewords.slice(offset, offset + dataCount);
+                        offset += dataCount;
+                        const ec = polyMod(dc.concat(new Array(ecCount).fill(0)), gen);
+                        dataBlocks.push(dc);
+                        ecBlocks.push(ec);
+                    }
+                }
+
+                const allWords = [];
+                for (let i = 0; i < maxDc; i++) {
+                    for (let b = 0; b < dataBlocks.length; b++) {
+                        if (i < dataBlocks[b].length) allWords.push(dataBlocks[b][i]);
+                    }
+                }
+                for (let i = 0; i < maxEc; i++) {
+                    for (let b = 0; b < ecBlocks.length; b++) {
+                        if (i < ecBlocks[b].length) allWords.push(ecBlocks[b][i]);
+                    }
+                }
+
+                const stream = [];
+                allWords.forEach(w => {
+                    for (let i = 7; i >= 0; i--) stream.push((w >>> i) & 1);
+                });
+
+                return { version, size: version * 4 + 17, align: info.align, stream };
+            }
+
+            function applyMaskBit(maskPattern, row, col) {
+                switch (maskPattern) {
+                    case 0: return (row + col) % 2 === 0;
+                    case 1: return row % 2 === 0;
+                    case 2: return col % 3 === 0;
+                    case 3: return (row + col) % 3 === 0;
+                    case 4: return (Math.floor(row / 2) + Math.floor(col / 3)) % 2 === 0;
+                    case 5: return ((row * col) % 2) + ((row * col) % 3) === 0;
+                    case 6: return (((row * col) % 2) + ((row * col) % 3)) % 2 === 0;
+                    case 7: return (((row + col) % 2) + ((row * col) % 3)) % 2 === 0;
+                    default: return false;
+                }
+            }
+
+            function calcPenalty(modules) {
+                const size = modules.length;
+                let penalty = 0;
+
+                // Regra 1: sequências de 5+ módulos iguais na mesma linha/coluna
+                for (let r = 0; r < size; r++) {
+                    let runRow = 1, runCol = 1;
+                    for (let c = 1; c < size; c++) {
+                        if (modules[r][c] === modules[r][c - 1]) {
+                            runRow++;
+                            if (runRow === 5) penalty += 3;
+                            else if (runRow > 5) penalty += 1;
+                        } else {
+                            runRow = 1;
+                        }
+                        if (modules[c][r] === modules[c - 1][r]) {
+                            runCol++;
+                            if (runCol === 5) penalty += 3;
+                            else if (runCol > 5) penalty += 1;
+                        } else {
+                            runCol = 1;
+                        }
+                    }
+                }
+
+                // Regra 2: blocos 2x2 da mesma cor
+                for (let r = 0; r < size - 1; r++) {
+                    for (let c = 0; c < size - 1; c++) {
+                        const v = modules[r][c];
+                        if (v === modules[r][c + 1] && v === modules[r + 1][c] && v === modules[r + 1][c + 1]) {
+                            penalty += 3;
+                        }
+                    }
+                }
+
+                // Regra 4: proporção escuro/claro próxima de 50%
+                let dark = 0;
+                for (let r = 0; r < size; r++) {
+                    for (let c = 0; c < size; c++) {
+                        if (modules[r][c]) dark++;
+                    }
+                }
+                const ratio = Math.abs((dark * 100) / (size * size) - 50) / 5;
+                penalty += Math.floor(ratio) * 10;
+
+                return penalty;
+            }
+
+            function buildMatrixWithMask(encoded, maskPattern) {
+                const { version, size, align, stream } = encoded;
+                const modules = Array.from({ length: size }, () => new Array(size).fill(false));
+                const isFunc = Array.from({ length: size }, () => new Array(size).fill(false));
+
+                function setFinder(row, col) {
+                    for (let r = -1; r <= 7; r++) {
+                        for (let c = -1; c <= 7; c++) {
+                            const rr = row + r, cc = col + c;
+                            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+                            const dark = (r >= 0 && r <= 6 && (c === 0 || c === 6)) ||
+                                (c >= 0 && c <= 6 && (r === 0 || r === 6)) ||
+                                (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+                            modules[rr][cc] = dark;
+                            isFunc[rr][cc] = true;
+                        }
+                    }
+                }
+
+                setFinder(0, 0);
+                setFinder(size - 7, 0);
+                setFinder(0, size - 7);
+
+                // Padrões de alinhamento (todos os pares válidos sem sobrepor finders)
+                for (let i = 0; i < align.length; i++) {
+                    for (let j = 0; j < align.length; j++) {
+                        const ar = align[i], ac = align[j];
+                        if (isFunc[ar][ac]) continue;
+                        for (let r = -2; r <= 2; r++) {
+                            for (let c = -2; c <= 2; c++) {
+                                const dark = Math.max(Math.abs(r), Math.abs(c)) !== 1;
+                                modules[ar + r][ac + c] = dark;
+                                isFunc[ar + r][ac + c] = true;
+                            }
+                        }
+                    }
+                }
+
+                // Timing patterns
+                for (let i = 8; i < size - 8; i++) {
+                    if (!isFunc[6][i]) { modules[6][i] = i % 2 === 0; isFunc[6][i] = true; }
+                    if (!isFunc[i][6]) { modules[i][6] = i % 2 === 0; isFunc[i][6] = true; }
+                }
+
+                // Informação de formato (15 bits, LSB em i=0 até MSB em i=14)
+                const formatInfo = getBCHFormat(maskPattern);
+                for (let i = 0; i < 15; i++) {
+                    const val = ((formatInfo >>> i) & 1) === 1;
+                    // Vertical
+                    if (i < 6) { modules[i][8] = val; isFunc[i][8] = true; }
+                    else if (i < 8) { modules[i + 1][8] = val; isFunc[i + 1][8] = true; }
+                    else { modules[size - 15 + i][8] = val; isFunc[size - 15 + i][8] = true; }
+
+                    // Horizontal
+                    if (i < 8) { modules[8][size - i - 1] = val; isFunc[8][size - i - 1] = true; }
+                    else if (i < 9) { modules[8][15 - i] = val; isFunc[8][15 - i] = true; }
+                    else { modules[8][15 - i - 1] = val; isFunc[8][15 - i - 1] = true; }
+                }
+                modules[size - 8][8] = true;
+                isFunc[size - 8][8] = true;
+
+                // Informação de versão (obrigatória para Versões >= 7)
+                if (version >= 7) {
+                    const verBits = getBCHVersion(version);
+                    for (let i = 0; i < 18; i++) {
+                        const val = ((verBits >>> i) & 1) === 1;
+                        const a = Math.floor(i / 3);
+                        const b = (i % 3) + size - 11;
+                        modules[a][b] = val;
+                        isFunc[a][b] = true;
+                        modules[b][a] = val;
+                        isFunc[b][a] = true;
+                    }
+                }
+
+                // Preenche bits em zigue-zague aplicando a máscara escolhida
+                let bitIdx = 0;
+                let up = true;
+                for (let col = size - 1; col > 0; col -= 2) {
+                    if (col === 6) col--;
+                    for (let i = 0; i < size; i++) {
+                        const row = up ? size - 1 - i : i;
+                        for (let dc = 0; dc < 2; dc++) {
+                            const cc = col - dc;
+                            if (!isFunc[row][cc]) {
+                                const rawBit = bitIdx < stream.length ? stream[bitIdx++] : 0;
+                                const masked = applyMaskBit(maskPattern, row, cc) ? (rawBit ^ 1) : rawBit;
+                                modules[row][cc] = masked === 1;
+                            }
+                        }
+                    }
+                    up = !up;
+                }
+
+                return modules;
+            }
+
+            function buildMatrix(text) {
+                const encoded = encodeData(text);
+                let bestMatrix = null;
+                let bestPenalty = Infinity;
+                for (let mask = 0; mask < 8; mask++) {
+                    const candidate = buildMatrixWithMask(encoded, mask);
+                    const p = calcPenalty(candidate);
+                    if (p < bestPenalty) {
+                        bestPenalty = p;
+                        bestMatrix = candidate;
+                    }
+                }
+                return bestMatrix;
+            }
+
+            function drawToCanvas(canvas, text) {
+                const modules = buildMatrix(text);
+                const count = modules.length;
+                const quiet = 4;
+                const total = count + quiet * 2;
+                const scale = Math.max(2, Math.floor(canvas.width / total));
+                const offset = Math.floor((canvas.width - total * scale) / 2);
+
+                const ctx = canvas.getContext("2d");
+                ctx.imageSmoothingEnabled = false;
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = "#000000";
+                for (let r = 0; r < count; r++) {
+                    for (let c = 0; c < count; c++) {
+                        if (modules[r][c]) {
+                            ctx.fillRect(
+                                offset + (c + quiet) * scale,
+                                offset + (r + quiet) * scale,
+                                scale,
+                                scale
+                            );
+                        }
+                    }
+                }
+            }
+
+            return { drawToCanvas, buildMatrix };
+        })();
+
+        function openQrModal() {
+            const modal = document.getElementById("qr-modal");
+            const input = document.getElementById("qr-base-input");
+            const warn = document.getElementById("qr-file-warning");
+
+            if (!input.value.trim()) {
+                input.value = window.location.href.split("?")[0].split("#")[0];
+            }
+
+            if (window.location.protocol === "file:") {
+                warn.classList.remove("hidden");
+            } else {
+                warn.classList.add("hidden");
+            }
+
+            modal.classList.remove("hidden");
+            updateQrPreview();
+        }
+
+        function closeQrModal() {
+            document.getElementById("qr-modal").classList.add("hidden");
+        }
+
+        function selectQrMode(mode) {
+            qrMode = mode;
+            document.getElementById("qr-btn-cartela").classList.toggle("active", mode === "cartela");
+            document.getElementById("qr-btn-situacoes").classList.toggle("active", mode === "situacoes");
+            updateQrPreview();
+        }
+
+        function getFullQrUrl() {
+            const raw = document.getElementById("qr-base-input").value.trim() || window.location.href;
+            const base = raw.split("?")[0].split("#")[0];
+            return `${base}?modo=${qrMode}`;
+        }
+
+        function updateQrPreview() {
+            const fullUrl = getFullQrUrl();
+            document.getElementById("qr-target-preview").textContent = fullUrl;
+            const canvas = document.getElementById("qr-canvas");
+            try {
+                PureQRCode.drawToCanvas(canvas, fullUrl);
+            } catch (e) { }
+        }
+
+        function copyQrLink() {
+            const fullUrl = getFullQrUrl();
+            const temp = document.createElement("textarea");
+            temp.value = fullUrl;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand("copy");
+                showToast("📋 Link copiado para a área de transferência!");
+            } catch (e) {
+                showToast("Link: " + fullUrl);
+            }
+            document.body.removeChild(temp);
+        }
+
+        /* =====================================================================
+           8. MODO MOBILE TELA CHEIA (?modo=cartela OU ?modo=situacoes)
+           ===================================================================== */
+        function activateMobileFullscreen(mode) {
+            mobileMode = mode;
+            document.getElementById("main-chrome").classList.add("hidden");
+            document.getElementById("view-tv").classList.add("hidden");
+            document.getElementById("view-card").classList.add("hidden");
+            document.getElementById("view-family").classList.add("hidden");
+            document.getElementById("mobile-fullscreen").classList.remove("hidden");
+
+            const storageKey = `bingo_familia_mobile_v1_${mode}`;
+            let restored = false;
+
+            try {
+                const raw = localStorage.getItem(storageKey);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.id && Array.isArray(parsed.marked)) {
+                        mobileState = parsed;
+                        restored = true;
+                    }
+                }
+            } catch (e) { }
+
+            if (!restored) {
+                generateFreshMobileCard("");
+            } else {
+                document.getElementById("mobile-player-input").value = mobileState.name || "";
+                renderMobileGrid();
+            }
+        }
+
+        function generateFreshMobileCard(keepName) {
+            mobileState = {
+                id: Math.floor(1000 + Math.random() * 9000),
+                name: keepName,
+                matrix: generateBingoMatrix(),
+                situacoes: [...DEFAULT_SITUACOES].sort(() => Math.random() - 0.5).slice(0, 24),
+                marked: ["2-2"],
+                celebrated: false
+            };
+            persistMobileState();
+            renderMobileGrid();
+        }
+
+        function persistMobileState() {
+            if (!mobileMode) return;
+            const input = document.getElementById("mobile-player-input");
+            if (input) mobileState.name = input.value;
+            try {
+                localStorage.setItem(`bingo_familia_mobile_v1_${mobileMode}`, JSON.stringify(mobileState));
+            } catch (e) { }
+        }
+
+        function renderMobileGrid() {
+            document.getElementById("mobile-card-code").textContent = `Cartela #${mobileState.id}`;
+            const lettersHeader = document.getElementById("mobile-bingo-letters");
+            const grid = document.getElementById("mobile-grid");
+            grid.innerHTML = "";
+
+            const markedSet = new Set(mobileState.marked);
+            const isSituacoes = mobileMode === "situacoes";
+            lettersHeader.classList.toggle("hidden", isSituacoes);
+
+            let cursor = 0;
+            for (let r = 0; r < 5; r++) {
+                for (let c = 0; c < 5; c++) {
+                    const key = `${r}-${c}`;
+                    const tile = document.createElement("button");
+                    tile.type = "button";
+                    tile.className = "card-tile";
+                    if (isSituacoes) tile.classList.add("phrase-tile");
+
+                    if (r === 2 && c === 2) {
+                        tile.classList.add("free");
+                        tile.innerHTML = `<span style="font-size:1.15rem;">★</span><span style="font-size:0.6rem;">LIVRE</span>`;
+                    } else {
+                        const content = isSituacoes ? (mobileState.situacoes[cursor++] || "") : mobileState.matrix[r][c];
+                        if (markedSet.has(key)) tile.classList.add("marked");
+                        tile.textContent = content;
+                        tile.onclick = () => {
+                            if (markedSet.has(key)) {
+                                markedSet.delete(key);
+                                playMarkFx(false);
+                            } else {
+                                markedSet.add(key);
+                                playMarkFx(true);
+                            }
+                            mobileState.marked = Array.from(markedSet);
+                            persistMobileState();
+                            renderMobileGrid();
+                        };
+                    }
+                    grid.appendChild(tile);
+                }
+            }
+
+            const { lines, full } = checkWinLines(markedSet);
+            const banner = document.getElementById("mobile-bingo-banner");
+            const progress = document.getElementById("mobile-progress-text");
+
+            if (full || lines > 0) {
+                banner.classList.remove("hidden");
+                banner.textContent = full
+                    ? "🏆 BINGO! CARTELA CHEIA COMPLETA!"
+                    : `🎉 BINGO! VOCÊ COMPLETOU ${lines} LINHA(S)/DIAGONAL!`;
+                progress.textContent = `Marcados: ${markedSet.size} / 25 espaços`;
+
+                if (!mobileState.celebrated) {
+                    mobileState.celebrated = true;
+                    persistMobileState();
+                    triggerBingoCelebration();
+                }
+            } else {
+                banner.classList.add("hidden");
+                progress.textContent = `Marcados: ${markedSet.size} de 25 espaços`;
+            }
+        }
+
+        function askNewMobileCard() {
+            openConfirm(
+                "Nova Cartela (Próxima Rodada)?",
+                "Isso vai limpar suas marcações atuais e gerar uma nova cartela aleatória.",
+                () => {
+                    const name = document.getElementById("mobile-player-input")?.value || "";
+                    generateFreshMobileCard(name);
+                    showToast(`🔄 Nova Cartela #${mobileState.id} gerada!`);
+                }
+            );
+        }
+
+        /* =====================================================================
+           9. NAVEGAÇÃO, CONFETES, MODAL E ATALHOS
+           ===================================================================== */
+        function switchTab(tab) {
+            ["tv", "card", "family"].forEach(name => {
+                document.getElementById(`view-${name}`).classList.toggle("hidden", name !== tab);
+                document.getElementById(`tab-${name}`).classList.toggle("active", name === tab);
+            });
+        }
+
+        function openConfirm(title, desc, onYes) {
+            const modal = document.getElementById("confirm-modal");
+            document.getElementById("confirm-title").textContent = title;
+            document.getElementById("confirm-desc").textContent = desc;
+            modal.classList.remove("hidden");
+
+            document.getElementById("confirm-no").onclick = () => modal.classList.add("hidden");
+            document.getElementById("confirm-yes").onclick = () => {
+                modal.classList.add("hidden");
+                onYes();
+            };
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById("toast-container");
+            if (!container) return;
+            const el = document.createElement("div");
+            el.className = "toast-msg";
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = "0";
+                setTimeout(() => el.remove(), 250);
+            }, 3000);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        let confettiRaf = null;
+        function triggerBingoCelebration() {
+            playBingoFanfare();
+            speakText("BINGO! BINGO! Parabéns ao grande vencedor da família!");
+            showToast("🎉 BINGO!! Parabéns ao vencedor!");
+
+            const canvas = document.getElementById("confetti-canvas");
+            const ctx = canvas.getContext("2d");
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ["#fde047", "#f59e0b", "#ef4444", "#10b981", "#38bdf8", "#c084fc", "#ffffff"];
+            const parts = Array.from({ length: 160 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                w: Math.random() * 10 + 6,
+                h: Math.random() * 6 + 4,
+                c: colors[Math.floor(Math.random() * colors.length)],
+                vy: Math.random() * 4 + 2.5,
+                vx: Math.random() * 3 - 1.5,
+                rot: Math.random() * 360,
+                vr: Math.random() * 8 - 4
+            }));
+
+            if (confettiRaf) cancelAnimationFrame(confettiRaf);
+            let frame = 0;
+
+            function loop() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                frame++;
+                parts.forEach(p => {
+                    p.y += p.vy;
+                    p.x += p.vx;
+                    p.rot += p.vr;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rot * Math.PI) / 180);
+                    ctx.fillStyle = p.c;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+                if (frame < 220) {
+                    confettiRaf = requestAnimationFrame(loop);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            loop();
+        }
+
+        /* =====================================================================
+           10. INICIALIZAÇÃO SEGURA COM DOMContentLoaded E TRY/CATCH
+           ===================================================================== */
+        document.addEventListener("DOMContentLoaded", () => {
+            try {
+                renderMasterBoard();
+                createNewDesktopCard();
+                renderSituacoesList();
+                buildDesktopSituacoesCard();
+
+                if ("speechSynthesis" in window) {
+                    loadVoices();
+                    window.speechSynthesis.onvoiceschanged = loadVoices;
+                }
+
+                document.addEventListener("keydown", (e) => {
+                    if (e.code === "Space" && !["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
+                        const tvView = document.getElementById("view-tv");
+                        if (tvView && !tvView.classList.contains("hidden")) {
+                            e.preventDefault();
+                            drawNextBall();
+                        }
+                    }
+                });
+
+                const params = new URLSearchParams(window.location.search);
+                const modo = (params.get("modo") || "").toLowerCase();
+                if (modo === "cartela" || modo === "situacoes") {
+                    activateMobileFullscreen(modo);
+                }
+            } catch (err) {
+                console.error("Erro na inicialização do Bingo:", err);
+            }
+        });
+    </script>
+</body>
+
+</html>
