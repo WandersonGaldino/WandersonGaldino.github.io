@@ -96,8 +96,15 @@
         }
 
         @keyframes blinkBulb {
-            0% { opacity: 0.35; transform: scale(0.85); }
-            100% { opacity: 1; transform: scale(1.15); }
+            0% {
+                opacity: 0.35;
+                transform: scale(0.85);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.15);
+            }
         }
 
         .app-header {
@@ -179,7 +186,9 @@
             box-shadow: 0 4px 15px rgba(251, 191, 36, 0.4);
         }
 
-        .btn-qr-trigger:hover { filter: brightness(1.08); }
+        .btn-qr-trigger:hover {
+            filter: brightness(1.08);
+        }
 
         .btn-bordao-trigger {
             padding: 8px 13px;
@@ -195,7 +204,9 @@
             box-shadow: 0 4px 15px rgba(236, 72, 153, 0.42);
         }
 
-        .btn-bordao-trigger:hover { filter: brightness(1.1); }
+        .btn-bordao-trigger:hover {
+            filter: brightness(1.1);
+        }
 
         .btn-manual-trigger {
             padding: 8px 13px;
@@ -211,7 +222,9 @@
             box-shadow: 0 4px 14px rgba(124, 58, 237, 0.4);
         }
 
-        .btn-manual-trigger:hover { filter: brightness(1.1); }
+        .btn-manual-trigger:hover {
+            filter: brightness(1.1);
+        }
 
         .btn-players-trigger {
             padding: 8px 12px;
@@ -294,8 +307,17 @@
         }
 
         @keyframes pulseSuspense {
-            0%, 100% { transform: scale(1); border-color: #fbbf24; }
-            50% { transform: scale(1.008); border-color: #ffffff; }
+
+            0%,
+            100% {
+                transform: scale(1);
+                border-color: #fbbf24;
+            }
+
+            50% {
+                transform: scale(1.008);
+                border-color: #ffffff;
+            }
         }
 
         .tv-grid {
@@ -429,20 +451,40 @@
         }
 
         @keyframes spinBall {
-            0% { transform: rotate(0deg) scale(1); }
-            50% { transform: rotate(180deg) scale(1.07); }
-            100% { transform: rotate(360deg) scale(1); }
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(180deg) scale(1.07);
+            }
+
+            100% {
+                transform: rotate(360deg) scale(1);
+            }
         }
 
-        .spinning { animation: spinBall 0.35s linear infinite; }
+        .spinning {
+            animation: spinBall 0.35s linear infinite;
+        }
 
         @keyframes popBall {
-            0% { transform: scale(0.4) rotate(-15deg); }
-            70% { transform: scale(1.08) rotate(3deg); }
-            100% { transform: scale(1) rotate(0deg); }
+            0% {
+                transform: scale(0.4) rotate(-15deg);
+            }
+
+            70% {
+                transform: scale(1.08) rotate(3deg);
+            }
+
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
         }
 
-        .popped { animation: popBall 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .popped {
+            animation: popBall 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
 
         .phrase-box {
             min-height: 52px;
@@ -724,11 +766,30 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
         }
 
-        .badge-B { background: linear-gradient(180deg, #f43f5e, #be123c); color: #ffffff; }
-        .badge-I { background: linear-gradient(180deg, #fbbf24, #d97706); color: #090514; }
-        .badge-N { background: linear-gradient(180deg, #10b981, #047857); color: #ffffff; }
-        .badge-G { background: linear-gradient(180deg, #0ea5e9, #0369a1); color: #ffffff; }
-        .badge-O { background: linear-gradient(180deg, #a855f7, #7e22ce); color: #ffffff; }
+        .badge-B {
+            background: linear-gradient(180deg, #f43f5e, #be123c);
+            color: #ffffff;
+        }
+
+        .badge-I {
+            background: linear-gradient(180deg, #fbbf24, #d97706);
+            color: #090514;
+        }
+
+        .badge-N {
+            background: linear-gradient(180deg, #10b981, #047857);
+            color: #ffffff;
+        }
+
+        .badge-G {
+            background: linear-gradient(180deg, #0ea5e9, #0369a1);
+            color: #ffffff;
+        }
+
+        .badge-O {
+            background: linear-gradient(180deg, #a855f7, #7e22ce);
+            color: #ffffff;
+        }
 
         .board-num-cell {
             border-radius: 10px;
@@ -762,8 +823,17 @@
         }
 
         @keyframes pulseCurrent {
-            0%, 100% { transform: scale(1.04); box-shadow: 0 0 16px rgba(239, 68, 68, 0.85); }
-            50% { transform: scale(1.12); box-shadow: 0 0 26px rgba(254, 202, 202, 1); }
+
+            0%,
+            100% {
+                transform: scale(1.04);
+                box-shadow: 0 0 16px rgba(239, 68, 68, 0.85);
+            }
+
+            50% {
+                transform: scale(1.12);
+                box-shadow: 0 0 26px rgba(254, 202, 202, 1);
+            }
         }
 
         /* =====================================================================
@@ -873,7 +943,9 @@
             font-weight: 900;
         }
 
-        .modal-close:hover { background: rgba(239, 68, 68, 0.6); }
+        .modal-close:hover {
+            background: rgba(239, 68, 68, 0.6);
+        }
 
         .qr-box-white {
             background: #ffffff;
@@ -1229,16 +1301,25 @@
             border: 3px solid #fbbf24;
             box-shadow: 0 0 0 9999px rgba(5, 3, 14, 0.80), 0 0 32px rgba(251, 191, 36, 0.85);
             transition: top 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-                        left 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-                        width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-                        height 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+                left 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.38s cubic-bezier(0.22, 1, 0.36, 1);
             pointer-events: none;
             animation: spotlightPulse 1.8s ease-in-out infinite;
         }
 
         @keyframes spotlightPulse {
-            0%, 100% { border-color: #fde047; box-shadow: 0 0 0 9999px rgba(5, 3, 14, 0.80), 0 0 24px rgba(251, 191, 36, 0.75); }
-            50% { border-color: #ffffff; box-shadow: 0 0 0 9999px rgba(5, 3, 14, 0.80), 0 0 42px rgba(253, 224, 71, 1); }
+
+            0%,
+            100% {
+                border-color: #fde047;
+                box-shadow: 0 0 0 9999px rgba(5, 3, 14, 0.80), 0 0 24px rgba(251, 191, 36, 0.75);
+            }
+
+            50% {
+                border-color: #ffffff;
+                box-shadow: 0 0 0 9999px rgba(5, 3, 14, 0.80), 0 0 42px rgba(253, 224, 71, 1);
+            }
         }
 
         .manual-card {
@@ -1342,8 +1423,19 @@
             padding: 8px 6px;
         }
 
-        .manual-mode-label { font-size: 0.72rem; font-weight: 800; color: #fcd34d; margin-top: 6px; }
-        .manual-mode-sub { font-size: 0.64rem; color: #94a3b8; margin-top: 2px; line-height: 1.2; }
+        .manual-mode-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #fcd34d;
+            margin-top: 6px;
+        }
+
+        .manual-mode-sub {
+            font-size: 0.64rem;
+            color: #94a3b8;
+            margin-top: 2px;
+            line-height: 1.2;
+        }
 
         .mini-pattern-5 {
             display: grid;
@@ -1354,9 +1446,18 @@
             margin: 0 auto;
         }
 
-        .mini-pattern-5 span { border-radius: 2px; background: rgba(148, 163, 184, 0.22); }
-        .mini-pattern-5 span.on { background: linear-gradient(135deg, #fde047, #f59e0b); }
-        .mini-pattern-5 span.star { background: #10b981; }
+        .mini-pattern-5 span {
+            border-radius: 2px;
+            background: rgba(148, 163, 184, 0.22);
+        }
+
+        .mini-pattern-5 span.on {
+            background: linear-gradient(135deg, #fde047, #f59e0b);
+        }
+
+        .mini-pattern-5 span.star {
+            background: #10b981;
+        }
 
         .manual-bingo-pills {
             display: grid;
@@ -1375,8 +1476,17 @@
             gap: 2px;
         }
 
-        .manual-bingo-pill strong { font-family: var(--font-display); font-size: 1.15rem; line-height: 1; }
-        .manual-bingo-pill span { font-size: 0.65rem; font-weight: 800; opacity: 0.92; }
+        .manual-bingo-pill strong {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            line-height: 1;
+        }
+
+        .manual-bingo-pill span {
+            font-size: 0.65rem;
+            font-weight: 800;
+            opacity: 0.92;
+        }
 
         .manual-tip-list {
             list-style: none;
@@ -1387,7 +1497,12 @@
             color: #cbd5e1;
         }
 
-        .manual-tip-list li { display: flex; align-items: flex-start; gap: 8px; line-height: 1.38; }
+        .manual-tip-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.38;
+        }
 
         .manual-voice-bar {
             display: flex;
@@ -1402,9 +1517,25 @@
             font-size: 0.76rem;
         }
 
-        .manual-voice-status { display: flex; align-items: center; gap: 6px; color: #6ee7b7; font-weight: 700; }
-        .manual-voice-actions { display: flex; gap: 6px; }
-        .manual-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .manual-voice-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #6ee7b7;
+            font-weight: 700;
+        }
+
+        .manual-voice-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .manual-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
 
         .manual-btn-prev {
             padding: 10px 14px;
@@ -1416,7 +1547,10 @@
             font-size: 0.84rem;
         }
 
-        .manual-btn-prev:disabled { opacity: 0.35; cursor: not-allowed; }
+        .manual-btn-prev:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
 
         .manual-btn-next {
             flex: 1;
@@ -1541,9 +1675,19 @@
         }
 
         @media print {
-            body { background: #ffffff !important; color: #000000 !important; }
-            .no-print { display: none !important; }
-            #print-area { display: block !important; }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            #print-area {
+                display: block !important;
+            }
+
             .print-sheet {
                 display: grid;
                 grid-template-columns: 1fr 1fr;
@@ -1551,6 +1695,7 @@
                 page-break-after: always;
                 padding: 10px;
             }
+
             .print-card {
                 border: 2px solid #000000;
                 border-radius: 10px;
@@ -1558,6 +1703,7 @@
                 background: #ffffff;
                 color: #000000;
             }
+
             .print-card-title {
                 text-align: center;
                 font-weight: 900;
@@ -1566,12 +1712,14 @@
                 border-bottom: 1px solid #000;
                 padding-bottom: 4px;
             }
+
             .print-grid {
                 display: grid;
                 grid-template-columns: repeat(5, 1fr);
                 border-top: 1px solid #000;
                 border-left: 1px solid #000;
             }
+
             .print-cell {
                 border-right: 1px solid #000;
                 border-bottom: 1px solid #000;
@@ -1584,6 +1732,7 @@
                 font-size: 15px;
                 padding: 3px;
             }
+
             .print-cell.head {
                 background: #e2e8f0;
                 font-size: 16px;
@@ -1623,15 +1772,21 @@
                 </div>
 
                 <div class="quick-controls">
-                    <button type="button" id="btn-qr-trigger" class="btn-qr-trigger" onclick="openQrModal()">📲 QR Code &amp; Cartelas</button>
-                    <button type="button" id="btn-players-trigger" class="btn-players-trigger" onclick="openPlayersModal()" title="Ver jogadores conectados e Ranking da Noite">
+                    <button type="button" id="btn-qr-trigger" class="btn-qr-trigger" onclick="openQrModal()">📲 QR Code
+                        &amp; Cartelas</button>
+                    <button type="button" id="btn-players-trigger" class="btn-players-trigger"
+                        onclick="openPlayersModal()" title="Ver jogadores conectados e Ranking da Noite">
                         <span id="room-status-dot" class="room-dot connecting"></span>
                         👥 Jogadores: <strong id="players-count-badge">0</strong>
                     </button>
-                    <button type="button" id="btn-bordao-trigger" class="btn-bordao-trigger" onclick="playSurpriseBordao()">▶️ Bordão Surpresa</button>
-                    <button type="button" id="btn-manual-trigger" class="btn-manual-trigger" onclick="startManualTour()">📖 Manual do Bingo</button>
-                    <button type="button" id="btn-settings-trigger" class="btn-icon-pill" onclick="openSettingsModal()">⚙️ Áudio &amp; Config</button>
-                    <button type="button" id="btn-fullscreen-trigger" class="btn-icon-pill" onclick="toggleFullscreen()" title="Modo Tela Cheia na TV">⛶</button>
+                    <button type="button" id="btn-bordao-trigger" class="btn-bordao-trigger"
+                        onclick="playSurpriseBordao()">▶️ Bordão Surpresa</button>
+                    <button type="button" id="btn-manual-trigger" class="btn-manual-trigger"
+                        onclick="startManualTour()">📖 Manual do Bingo</button>
+                    <button type="button" id="btn-settings-trigger" class="btn-icon-pill"
+                        onclick="openSettingsModal()">⚙️ Áudio &amp; Config</button>
+                    <button type="button" id="btn-fullscreen-trigger" class="btn-icon-pill" onclick="toggleFullscreen()"
+                        title="Modo Tela Cheia na TV">⛶</button>
                 </div>
             </div>
         </header>
@@ -1667,7 +1822,8 @@
 
                         <div class="phrase-box">
                             <div id="ball-phrase" class="ball-phrase">Pronto para começar o show!</div>
-                            <div id="ball-subinfo" class="ball-subinfo">Clique em "SORTEAR BOLA" ou pressione ESPAÇO</div>
+                            <div id="ball-subinfo" class="ball-subinfo">Clique em "SORTEAR BOLA" ou pressione ESPAÇO
+                            </div>
                         </div>
                     </div>
 
@@ -1680,12 +1836,14 @@
                             <button type="button" id="btn-auto-draw" class="btn-auto" onclick="toggleAutoDraw()">
                                 ⏱️ Auto: OFF
                             </button>
-                            <button type="button" class="btn-auto" onclick="repeatLastBall()" title="Repetir última bola (Tecla R)">
+                            <button type="button" class="btn-auto" onclick="repeatLastBall()"
+                                title="Repetir última bola (Tecla R)">
                                 🔊 Repetir Bola
                             </button>
                         </div>
 
-                        <button type="button" id="btn-celebrate-main" class="btn-celebrate" onclick="triggerBingoCelebration()">
+                        <button type="button" id="btn-celebrate-main" class="btn-celebrate"
+                            onclick="triggerBingoCelebration()">
                             <span>🎉</span> BINGO!
                         </button>
                         <button type="button" class="btn-reset" onclick="askResetGame()">
@@ -1695,9 +1853,12 @@
 
                     <div id="tour-goal-selector" class="goal-selector">
                         <span>Rodada:</span>
-                        <button type="button" class="goal-chip" data-goal="Linha / Coluna" onclick="setGoal('Linha / Coluna', this)">Linha/Coluna</button>
-                        <button type="button" class="goal-chip" data-goal="Em X" onclick="setGoal('Em X', this)">Em X</button>
-                        <button type="button" class="goal-chip active" data-goal="Cartela Cheia" onclick="setGoal('Cartela Cheia', this)">Cartela Cheia</button>
+                        <button type="button" class="goal-chip" data-goal="Linha / Coluna"
+                            onclick="setGoal('Linha / Coluna', this)">Linha/Coluna</button>
+                        <button type="button" class="goal-chip" data-goal="Em X" onclick="setGoal('Em X', this)">Em
+                            X</button>
+                        <button type="button" class="goal-chip active" data-goal="Cartela Cheia"
+                            onclick="setGoal('Cartela Cheia', this)">Cartela Cheia</button>
                     </div>
                 </div>
 
@@ -1708,7 +1869,8 @@
                         <span style="font-weight: 500; color: #94a3b8;">Mais recente à esquerda</span>
                     </div>
                     <div id="recent-balls-list" class="recent-list">
-                        <span style="font-size: 0.82rem; color: #64748b; font-style: italic;">Nenhuma bola sorteada ainda.</span>
+                        <span style="font-size: 0.82rem; color: #64748b; font-style: italic;">Nenhuma bola sorteada
+                            ainda.</span>
                     </div>
                 </div>
             </div>
@@ -1718,9 +1880,12 @@
                 <div class="board-header">
                     <h2 class="board-title">PAINEL DE CONFERÊNCIA (1 A 75)</h2>
                     <div class="board-legend">
-                        <span class="legend-item"><span class="legend-dot" style="background: #ef4444;"></span> Atual</span>
-                        <span class="legend-item"><span class="legend-dot" style="background: #f59e0b;"></span> Sorteada</span>
-                        <span class="legend-item"><span class="legend-dot" style="background: #1e163b; border: 1px solid #475569;"></span> No Globo</span>
+                        <span class="legend-item"><span class="legend-dot" style="background: #ef4444;"></span>
+                            Atual</span>
+                        <span class="legend-item"><span class="legend-dot" style="background: #f59e0b;"></span>
+                            Sorteada</span>
+                        <span class="legend-item"><span class="legend-dot"
+                                style="background: #1e163b; border: 1px solid #475569;"></span> No Globo</span>
                     </div>
                 </div>
 
@@ -1735,8 +1900,11 @@
     <div id="qr-modal" class="modal-backdrop hidden no-print" onclick="if (event.target === this) closeQrModal()">
         <div class="modal-panel">
             <button type="button" class="modal-close" onclick="closeQrModal()" title="Fechar">✕</button>
-            <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: #fbbf24; font-weight: 800;">Cartelas no Celular</div>
-            <h2 style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 900; margin-top: 2px;">Aponte a Câmera para Jogar!</h2>
+            <div
+                style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: #fbbf24; font-weight: 800;">
+                Cartelas no Celular</div>
+            <h2 style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 900; margin-top: 2px;">Aponte a
+                Câmera para Jogar!</h2>
             <p style="font-size: 0.8rem; color: #cbd5e1; margin-top: 4px;">
                 Cada participante digita seu nome e recebe uma cartela única conectada automaticamente à TV.
             </p>
@@ -1748,25 +1916,31 @@
             <div class="qr-url-box">
                 <label for="qr-base-input" class="field-label" style="color: #fcd34d;">Link Base (URL)</label>
                 <div class="url-input-row">
-                    <input type="text" id="qr-base-input" class="dark-input" oninput="updateQrPreview()" placeholder="https://wandersongaldino.github.io/">
+                    <input type="text" id="qr-base-input" class="dark-input" oninput="updateQrPreview()"
+                        placeholder="https://wandersongaldino.github.io/">
                     <button type="button" class="btn-mini-gold" onclick="copyQrLink()">📋 Copiar</button>
                 </div>
-                <div id="qr-target-preview" style="font-size: 0.72rem; color: #94a3b8; margin-top: 6px; word-break: break-all;"></div>
+                <div id="qr-target-preview"
+                    style="font-size: 0.72rem; color: #94a3b8; margin-top: 6px; word-break: break-all;"></div>
                 <div id="qr-file-warning" class="file-warning hidden">
-                    ⚠️ Arquivo aberto localmente (<code>file://</code>). Para os celulares acessarem, cole o link hospedado no GitHub Pages acima!
+                    ⚠️ Arquivo aberto localmente (<code>file://</code>). Para os celulares acessarem, cole o link
+                    hospedado no GitHub Pages acima!
                 </div>
 
                 <!-- Impressão A4 discreta para quem prefere papel -->
                 <div class="print-inline-box">
-                    <span style="font-size: 0.76rem; color: #cbd5e1; font-weight: 700;">🖨️ Prefere papel? Imprimir A4:</span>
+                    <span style="font-size: 0.76rem; color: #cbd5e1; font-weight: 700;">🖨️ Prefere papel? Imprimir
+                        A4:</span>
                     <div style="display: flex; gap: 6px; align-items: center;">
-                        <select id="print-count-select" class="dark-select" style="width: auto; padding: 6px 8px; font-size: 0.76rem;">
+                        <select id="print-count-select" class="dark-select"
+                            style="width: auto; padding: 6px 8px; font-size: 0.76rem;">
                             <option value="4" selected>4 cartelas (1 folha)</option>
                             <option value="8">8 cartelas (2 folhas)</option>
                             <option value="12">12 cartelas (3 folhas)</option>
                             <option value="16">16 cartelas (4 folhas)</option>
                         </select>
-                        <button type="button" class="btn-mini-dark" onclick="printGeneratedCards()">🖨️ Imprimir</button>
+                        <button type="button" class="btn-mini-dark" onclick="printGeneratedCards()">🖨️
+                            Imprimir</button>
                     </div>
                 </div>
             </div>
@@ -1776,11 +1950,15 @@
     <!-- =====================================================================
          MODAL JOGADORES CONECTADOS & RANKING DA NOITE
          ===================================================================== -->
-    <div id="players-modal" class="modal-backdrop hidden no-print" onclick="if (event.target === this) closePlayersModal()">
+    <div id="players-modal" class="modal-backdrop hidden no-print"
+        onclick="if (event.target === this) closePlayersModal()">
         <div class="modal-panel" style="max-width: 540px;">
             <button type="button" class="modal-close" onclick="closePlayersModal()" title="Fechar">✕</button>
-            <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: #34d399; font-weight: 800;">Sala Ao Vivo (PeerJS)</div>
-            <h2 style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 900; margin-top: 2px;">👥 Jogadores &amp; Ranking da Noite</h2>
+            <div
+                style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: #34d399; font-weight: 800;">
+                Sala Ao Vivo (PeerJS)</div>
+            <h2 style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 900; margin-top: 2px;">👥
+                Jogadores &amp; Ranking da Noite</h2>
 
             <div class="settings-section">
                 <div class="settings-row">
@@ -1788,21 +1966,25 @@
                     <span id="room-status-text" style="font-size: 0.78rem; color: #cbd5e1;">Conectando...</span>
                 </div>
                 <div class="settings-row">
-                    <span style="font-size: 0.8rem; font-weight: 800; color: #fcd34d;">Participantes na Rodada (<span id="modal-players-count">0</span>):</span>
+                    <span style="font-size: 0.8rem; font-weight: 800; color: #fcd34d;">Participantes na Rodada (<span
+                            id="modal-players-count">0</span>):</span>
                     <button type="button" class="btn-mini-dark" onclick="clearPlayersList()">Limpar Lista</button>
                 </div>
                 <div id="players-list-container" class="players-list">
-                    <span style="font-size: 0.8rem; color: #94a3b8; font-style: italic;">Nenhum jogador escaneou o QR Code ainda.</span>
+                    <span style="font-size: 0.8rem; color: #94a3b8; font-style: italic;">Nenhum jogador escaneou o QR
+                        Code ainda.</span>
                 </div>
             </div>
 
             <div class="settings-section">
                 <div class="settings-row">
-                    <span style="font-size: 0.82rem; font-weight: 800; color: #fde047;">🏆 Ranking de Campeões da Noite</span>
+                    <span style="font-size: 0.82rem; font-weight: 800; color: #fde047;">🏆 Ranking de Campeões da
+                        Noite</span>
                     <button type="button" class="btn-mini-dark" onclick="clearNightRanking()">Zerar Placar</button>
                 </div>
                 <div id="ranking-list-container" class="players-list" style="max-height: 160px;">
-                    <span style="font-size: 0.8rem; color: #94a3b8; font-style: italic;">Nenhuma vitória registrada ainda.</span>
+                    <span style="font-size: 0.8rem; color: #94a3b8; font-style: italic;">Nenhuma vitória registrada
+                        ainda.</span>
                 </div>
             </div>
         </div>
@@ -1811,18 +1993,23 @@
     <!-- =====================================================================
          MODAL ÁUDIO, VOZ E CONFIGURAÇÕES (SUBSTITUI BARRA INFERIOR FIXA)
          ===================================================================== -->
-    <div id="settings-modal" class="modal-backdrop hidden no-print" onclick="if (event.target === this) closeSettingsModal()">
+    <div id="settings-modal" class="modal-backdrop hidden no-print"
+        onclick="if (event.target === this) closeSettingsModal()">
         <div class="modal-panel" style="max-width: 540px;">
             <button type="button" class="modal-close" onclick="closeSettingsModal()" title="Fechar">✕</button>
-            <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: #fbbf24; font-weight: 800;">Controles do Apresentador</div>
-            <h2 style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 900; margin-top: 2px;">⚙️ Áudio, Voz &amp; Regras</h2>
+            <div
+                style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: #fbbf24; font-weight: 800;">
+                Controles do Apresentador</div>
+            <h2 style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 900; margin-top: 2px;">⚙️
+                Áudio, Voz &amp; Regras</h2>
 
             <!-- Estúdio de Voz -->
             <div class="settings-section">
                 <div class="settings-row">
                     <span style="font-size: 0.82rem; font-weight: 800; color: #fcd34d;">🎙️ Locutor (Voz Natural)</span>
                     <div style="display: flex; gap: 6px;">
-                        <button type="button" id="btn-voice-toggle" class="btn-mini-dark on" onclick="toggleVoice()">🎙️ ON</button>
+                        <button type="button" id="btn-voice-toggle" class="btn-mini-dark on" onclick="toggleVoice()">🎙️
+                            ON</button>
                         <button type="button" class="btn-mini-gold" onclick="testVoiceNow()">🔊 Testar Voz</button>
                     </div>
                 </div>
@@ -1849,15 +2036,18 @@
                 <span style="font-size: 0.82rem; font-weight: 800; color: #fcd34d;">🤖 Automação do Jogo</span>
                 <div class="settings-row">
                     <span style="font-size: 0.82rem; color: #e2e8f0;">Conferência Automática de BINGO na TV</span>
-                    <button type="button" id="btn-auto-check" class="btn-mini-dark on" onclick="toggleAutoCheck()">✅ Ligada</button>
+                    <button type="button" id="btn-auto-check" class="btn-mini-dark on" onclick="toggleAutoCheck()">✅
+                        Ligada</button>
                 </div>
                 <div class="settings-row">
                     <span style="font-size: 0.82rem; color: #e2e8f0;">Aviso de Suspense ("Por 1 bola!")</span>
-                    <button type="button" id="btn-suspense-toggle" class="btn-mini-dark on" onclick="toggleSuspenseMode()">🔥 Ligado</button>
+                    <button type="button" id="btn-suspense-toggle" class="btn-mini-dark on"
+                        onclick="toggleSuspenseMode()">🔥 Ligado</button>
                 </div>
                 <div class="settings-row">
                     <span style="font-size: 0.82rem; color: #e2e8f0;">Intervalo do Auto-Sorteio (Mãos Livres)</span>
-                    <select id="auto-draw-interval" class="dark-select" style="width: 130px;" onchange="onAutoIntervalChange()">
+                    <select id="auto-draw-interval" class="dark-select" style="width: 130px;"
+                        onchange="onAutoIntervalChange()">
                         <option value="5000">5 segundos</option>
                         <option value="7000" selected>7 segundos</option>
                         <option value="9000">9 segundos</option>
@@ -1869,10 +2059,13 @@
             <!-- Sons & Música Opcional -->
             <div class="settings-section">
                 <div class="settings-row">
-                    <span style="font-size: 0.82rem; font-weight: 800; color: #fcd34d;">🔊 Efeitos &amp; Música de Fundo</span>
+                    <span style="font-size: 0.82rem; font-weight: 800; color: #fcd34d;">🔊 Efeitos &amp; Música de
+                        Fundo</span>
                     <div style="display: flex; gap: 6px;">
-                        <button type="button" id="btn-sound-toggle" class="btn-mini-dark on" onclick="toggleSound()">🔊 Sons: ON</button>
-                        <button type="button" id="btn-music-toggle" class="btn-mini-dark" onclick="toggleBgMusic()">🎵 Música: OFF</button>
+                        <button type="button" id="btn-sound-toggle" class="btn-mini-dark on" onclick="toggleSound()">🔊
+                            Sons: ON</button>
+                        <button type="button" id="btn-music-toggle" class="btn-mini-dark" onclick="toggleBgMusic()">🎵
+                            Música: OFF</button>
                     </div>
                 </div>
                 <div class="settings-grid-2">
@@ -1886,8 +2079,10 @@
                         </select>
                     </div>
                     <div>
-                        <label for="music-volume" class="field-label">Volume Música: <span id="music-volume-label" style="color: #fcd34d;">30%</span></label>
-                        <input type="range" id="music-volume" class="volume-slider" min="0" max="100" value="30" oninput="setMusicVolume(this.value)" style="margin-top: 8px;">
+                        <label for="music-volume" class="field-label">Volume Música: <span id="music-volume-label"
+                                style="color: #fcd34d;">30%</span></label>
+                        <input type="range" id="music-volume" class="volume-slider" min="0" max="100" value="30"
+                            oninput="setMusicVolume(this.value)" style="margin-top: 8px;">
                     </div>
                 </div>
             </div>
@@ -1897,10 +2092,12 @@
     <!-- =====================================================================
          POP-UP DE VITÓRIA AUTOMÁTICA (NOME + CARTELA CONFERIDA NA TV!)
          ===================================================================== -->
-    <div id="winner-modal" class="modal-backdrop hidden no-print" onclick="if (event.target === this) closeWinnerModal()">
+    <div id="winner-modal" class="modal-backdrop hidden no-print"
+        onclick="if (event.target === this) closeWinnerModal()">
         <div class="winner-panel" role="dialog" aria-modal="true">
             <button type="button" class="modal-close" onclick="closeWinnerModal()" title="Fechar">✕</button>
-            <div style="font-size: 0.82rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1.5px; color: #6ee7b7;">
+            <div
+                style="font-size: 0.82rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1.5px; color: #6ee7b7;">
                 🎉 BINGO CONFIRMADO AUTOMATICAMENTE!
             </div>
             <div id="winner-names-title" class="winner-name">Tia Maria!</div>
@@ -1911,8 +2108,10 @@
             <div id="winner-cards-wrap" class="winner-cards-wrap"></div>
 
             <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-                <button type="button" class="btn-mini-gold" style="padding: 10px 18px; font-size: 0.88rem;" onclick="closeWinnerModal()">✅ Continuar na Tela</button>
-                <button type="button" class="btn-mini-dark" style="padding: 10px 18px; font-size: 0.88rem;" onclick="closeWinnerModal(); askResetGame();">🔄 Iniciar Próxima Rodada</button>
+                <button type="button" class="btn-mini-gold" style="padding: 10px 18px; font-size: 0.88rem;"
+                    onclick="closeWinnerModal()">✅ Continuar na Tela</button>
+                <button type="button" class="btn-mini-dark" style="padding: 10px 18px; font-size: 0.88rem;"
+                    onclick="closeWinnerModal(); askResetGame();">🔄 Iniciar Próxima Rodada</button>
             </div>
         </div>
     </div>
@@ -1920,7 +2119,8 @@
     <!-- =====================================================================
          MANUAL DO BINGO INTERATIVO (SPOTLIGHT + MODAL NARRADO)
          ===================================================================== -->
-    <div id="manual-tour-overlay" class="hidden no-print" role="dialog" aria-modal="true" aria-labelledby="manual-title">
+    <div id="manual-tour-overlay" class="hidden no-print" role="dialog" aria-modal="true"
+        aria-labelledby="manual-title">
         <div id="manual-backdrop-full" class="manual-backdrop-full hidden"></div>
         <div id="manual-spotlight" class="manual-spotlight hidden"></div>
 
@@ -1930,7 +2130,8 @@
             </div>
             <div class="manual-card-top">
                 <span id="manual-step-badge" class="manual-badge">📖 Manual do Bingo • 1 / 7</span>
-                <button type="button" class="manual-close-btn" onclick="closeManualTour()" title="Fechar (ESC)">✕</button>
+                <button type="button" class="manual-close-btn" onclick="closeManualTour()"
+                    title="Fechar (ESC)">✕</button>
             </div>
             <h3 id="manual-title" class="manual-title">Bem-vindos ao Bingo!</h3>
             <p id="manual-body" class="manual-body"></p>
@@ -1938,13 +2139,17 @@
             <div class="manual-voice-bar">
                 <span id="manual-voice-status" class="manual-voice-status">🎙️ Narrando passo atual...</span>
                 <div class="manual-voice-actions">
-                    <button type="button" class="btn-mini-dark" onclick="replayManualNarration()">🔁 Ouvir de novo</button>
-                    <button type="button" id="manual-mute-btn" class="btn-mini-dark" onclick="toggleManualVoice()">🔊 Voz</button>
+                    <button type="button" class="btn-mini-dark" onclick="replayManualNarration()">🔁 Ouvir de
+                        novo</button>
+                    <button type="button" id="manual-mute-btn" class="btn-mini-dark" onclick="toggleManualVoice()">🔊
+                        Voz</button>
                 </div>
             </div>
             <div class="manual-footer">
-                <button type="button" id="manual-btn-prev" class="manual-btn-prev" onclick="prevManualStep()">← Anterior</button>
-                <button type="button" id="manual-btn-next" class="manual-btn-next" onclick="nextManualStep()">Próximo →</button>
+                <button type="button" id="manual-btn-prev" class="manual-btn-prev" onclick="prevManualStep()">←
+                    Anterior</button>
+                <button type="button" id="manual-btn-next" class="manual-btn-next" onclick="nextManualStep()">Próximo
+                    →</button>
             </div>
         </div>
     </div>
@@ -1952,7 +2157,8 @@
     <!-- =====================================================================
          POP-UP ATRAÇÃO SURPRESA: BORDÕES DA FAMÍLIA
          ===================================================================== -->
-    <div id="bordao-modal" class="modal-backdrop hidden no-print" onclick="if (event.target === this) closeBordaoModal()">
+    <div id="bordao-modal" class="modal-backdrop hidden no-print"
+        onclick="if (event.target === this) closeBordaoModal()">
         <div class="bordao-panel" role="dialog" aria-modal="true" aria-labelledby="bordao-quote">
             <button type="button" class="modal-close" onclick="closeBordaoModal()" title="Fechar">✕</button>
             <div class="bordao-badge">🎭 Bordão Surpresa da Família</div>
@@ -1975,11 +2181,14 @@
          ===================================================================== -->
     <div id="confirm-modal" class="modal-backdrop hidden no-print">
         <div class="modal-panel" style="max-width: 390px;">
-            <h3 id="confirm-title" style="font-size: 1.2rem; font-weight: 900; color: #fcd34d; margin-bottom: 8px;">Confirmar Ação</h3>
-            <p id="confirm-desc" style="font-size: 0.86rem; color: #cbd5e1; line-height: 1.45; margin-bottom: 18px;"></p>
+            <h3 id="confirm-title" style="font-size: 1.2rem; font-weight: 900; color: #fcd34d; margin-bottom: 8px;">
+                Confirmar Ação</h3>
+            <p id="confirm-desc" style="font-size: 0.86rem; color: #cbd5e1; line-height: 1.45; margin-bottom: 18px;">
+            </p>
             <div style="display: flex; gap: 10px; justify-content: center;">
                 <button type="button" id="confirm-no" class="btn-reset" style="flex: 1;">Cancelar</button>
-                <button type="button" id="confirm-yes" class="btn-draw-main" style="flex: 1; font-size: 0.88rem; padding: 11px;">Confirmar</button>
+                <button type="button" id="confirm-yes" class="btn-draw-main"
+                    style="flex: 1; font-size: 0.88rem; padding: 11px;">Confirmar</button>
             </div>
         </div>
     </div>
@@ -1990,13 +2199,19 @@
     <section id="mobile-join-screen" class="mobile-join-screen hidden no-print">
         <div class="mobile-join-card">
             <div class="brand-star" style="margin: 0 auto 12px; width: 52px; height: 52px; font-size: 1.7rem;">★</div>
-            <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.4px; color: #fbbf24; font-weight: 800;">Bingo Show da Família</div>
-            <h1 style="font-family: var(--font-display); font-size: 1.6rem; font-weight: 900; margin: 4px 0 8px;">Qual é o seu nome?</h1>
+            <div
+                style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.4px; color: #fbbf24; font-weight: 800;">
+                Bingo Show da Família</div>
+            <h1 style="font-family: var(--font-display); font-size: 1.6rem; font-weight: 900; margin: 4px 0 8px;">Qual é
+                o seu nome?</h1>
             <p style="font-size: 0.84rem; color: #cbd5e1; line-height: 1.45; margin-bottom: 18px;">
-                Digite seu nome para gerar sua cartela exclusiva. Se você fizer BINGO, a TV vai anunciar seu nome na hora!
+                Digite seu nome para gerar sua cartela exclusiva. Se você fizer BINGO, a TV vai anunciar seu nome na
+                hora!
             </p>
             <form onsubmit="handleMobileJoinSubmit(event)" style="display: flex; flex-direction: column; gap: 12px;">
-                <input type="text" id="mobile-join-name" class="dark-input" style="font-size: 1.05rem; font-weight: 700; padding: 13px 14px; text-align: center;" placeholder="Ex: Tia Maria, Kleber..." maxlength="28" required autocomplete="given-name">
+                <input type="text" id="mobile-join-name" class="dark-input"
+                    style="font-size: 1.05rem; font-weight: 700; padding: 13px 14px; text-align: center;"
+                    placeholder="Ex: Tia Maria, Kleber..." maxlength="28" required autocomplete="given-name">
                 <button type="submit" class="btn-draw-main" style="font-size: 1rem; padding: 14px;">
                     🎱 Gerar Minha Cartela
                 </button>
@@ -2011,18 +2226,22 @@
         <div style="display: flex; flex-direction: column; gap: 9px;">
             <div class="mobile-top-bar">
                 <div style="text-align: left;">
-                    <div style="font-family: var(--font-display); font-weight: 900; font-size: 0.95rem; color: #fcd34d;">
+                    <div
+                        style="font-family: var(--font-display); font-weight: 900; font-size: 0.95rem; color: #fcd34d;">
                         ★ <span id="mobile-player-name-label">Jogador</span>
                     </div>
                     <div style="font-size: 0.72rem; color: #94a3b8; font-weight: 700;">
-                        <span id="mobile-card-code">Cartela #0000</span> • <span id="mobile-goal-label" style="color: #fde047;">Cartela Cheia</span>
+                        <span id="mobile-card-code">Cartela #0000</span> • <span id="mobile-goal-label"
+                            style="color: #fde047;">Cartela Cheia</span>
                     </div>
                 </div>
                 <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
-                    <button type="button" id="mobile-conn-pill" class="mobile-conn-pill" onclick="retryMobilePeerConnect()" title="Status da conexão com a TV">
+                    <button type="button" id="mobile-conn-pill" class="mobile-conn-pill"
+                        onclick="retryMobilePeerConnect()" title="Status da conexão com a TV">
                         ⏳ Conectando à TV...
                     </button>
-                    <button type="button" class="btn-mini-gold" style="padding: 5px 9px; font-size: 0.72rem;" onclick="askNewMobileCard()">🔄 Nova Cartela</button>
+                    <button type="button" class="btn-mini-gold" style="padding: 5px 9px; font-size: 0.72rem;"
+                        onclick="askNewMobileCard()">🔄 Nova Cartela</button>
                 </div>
             </div>
 
@@ -2042,10 +2261,12 @@
         </div>
 
         <div class="luxury-card" style="padding: 12px; text-align: center;">
-            <div id="mobile-progress-text" style="font-size: 0.8rem; color: #e2e8f0; font-weight: 700; margin-bottom: 8px;">
+            <div id="mobile-progress-text"
+                style="font-size: 0.8rem; color: #e2e8f0; font-weight: 700; margin-bottom: 8px;">
                 Toque nos números para marcar!
             </div>
-            <button type="button" class="btn-draw-main" style="font-size: 1rem; padding: 13px;" onclick="triggerBingoCelebration()">
+            <button type="button" class="btn-draw-main" style="font-size: 1rem; padding: 13px;"
+                onclick="triggerBingoCelebration()">
                 🎉 GRITAR BINGO!
             </button>
         </div>
@@ -2137,12 +2358,16 @@
         };
 
         const LETTER_META = {
-            B: { min: 1, max: 15, color: "#f43f5e" },
-            I: { min: 16, max: 30, color: "#f59e0b" },
-            N: { min: 31, max: 45, color: "#10b981" },
-            G: { min: 46, max: 60, color: "#0ea5e9" },
-            O: { min: 61, max: 75, color: "#a855f7" }
+            B: { min: 1, max: 15, color: "#f43f5e", spoken: "Bê de Bingo" },
+            I: { min: 16, max: 30, color: "#f59e0b", spoken: "Í de Ilha" },
+            N: { min: 31, max: 45, color: "#10b981", spoken: "Êne de Natal" },
+            G: { min: 46, max: 60, color: "#0ea5e9", spoken: "Gê de Gelo" },
+            O: { min: 61, max: 75, color: "#a855f7", spoken: "Ó de Óculos" }
         };
+
+        function getSpokenLetter(letter) {
+            return LETTER_META[letter]?.spoken || `Letra ${letter}`;
+        }
 
         /* =====================================================================
            2. ESTADO GLOBAL DA APLICAÇÃO
@@ -2208,7 +2433,7 @@
                 if (Ctx) audioCtx = new Ctx();
             }
             if (audioCtx && audioCtx.state === "suspended") {
-                audioCtx.resume().catch(() => {});
+                audioCtx.resume().catch(() => { });
             }
             return audioCtx;
         }
@@ -2228,7 +2453,7 @@
                 gain.connect(ctx.destination);
                 osc.start(ctx.currentTime + delay);
                 osc.stop(ctx.currentTime + delay + duration + 0.02);
-            } catch (e) {}
+            } catch (e) { }
         }
 
         function playSpinFx() {
@@ -2280,7 +2505,7 @@
             try {
                 musicGainNode.gain.cancelScheduledValues(audioCtx.currentTime);
                 musicGainNode.gain.setTargetAtTime(target, audioCtx.currentTime, 0.1);
-            } catch (e) {}
+            } catch (e) { }
         }
 
         function playMusicNote(freq, type, dur, vol = 0.24) {
@@ -2297,7 +2522,7 @@
                 g.connect(musicGainNode);
                 osc.start(audioCtx.currentTime);
                 osc.stop(audioCtx.currentTime + dur + 0.02);
-            } catch (e) {}
+            } catch (e) { }
         }
 
         function playMusicBeat(hiHat) {
@@ -2314,7 +2539,7 @@
                 g.connect(musicGainNode);
                 osc.start(audioCtx.currentTime);
                 osc.stop(audioCtx.currentTime + 0.08);
-            } catch (e) {}
+            } catch (e) { }
         }
 
         function tickMusicSequencer() {
@@ -2472,9 +2697,9 @@
 
         function testVoiceNow() {
             const samples = [
-                "Atenção família! Letra I, número 22! Dois patinhos na lagoa!",
-                "Olha a pedra boa saindo do globo: Letra O, número 69! hummmmmm!",
-                "Segura a emoção! Letra I, número 24! Lá ele!"
+                "Atenção família! Í de Ilha! Número 22! Dois patinhos na lagoa!",
+                "Olha a pedra boa saindo do globo: Ó de Óculos! Número 69! hummmmmm!",
+                "Segura a emoção! Bê de Bingo! Número 13! Se é loko!"
             ];
             speakText(samples[Math.floor(Math.random() * samples.length)], true);
             showToast("🔊 Testando voz do locutor...");
@@ -2588,7 +2813,7 @@
             const last = drawnNumbers[drawnNumbers.length - 1];
             const letter = getLetterForNumber(last);
             const phrase = NUMBER_PHRASES[last] || `Número ${last}`;
-            speakText(`Repetindo: Letra ${letter}, número ${last}. ${phrase}`, true);
+            speakText(`Repetindo: ${getSpokenLetter(letter)}! Número ${last}. ${phrase}`, true);
             showToast(`🔊 Repetindo: ${letter}-${last}`);
         }
 
@@ -2656,7 +2881,7 @@
                     broadcastRoomState();
                     const winners = evaluateAllPlayers(chosen, chosenLetter);
                     if (winners.length === 0) {
-                        speakText(`Letra ${chosenLetter}, número ${chosen}. ${phrase}`);
+                        speakText(`${getSpokenLetter(chosenLetter)}! Número ${chosen}. ${phrase}`);
                     }
                 }
             }, 60);
@@ -2896,7 +3121,7 @@
             try {
                 localStorage.setItem("bingo_room_players_v3", JSON.stringify(Array.from(registeredPlayers.values())));
                 localStorage.setItem("bingo_night_ranking_v3", JSON.stringify(nightRanking));
-            } catch (e) {}
+            } catch (e) { }
         }
 
         function setRoomStatusUI(state, label) {
@@ -2963,7 +3188,7 @@
                         // Se o ID ainda estiver preso no servidor após F5 rápido, gera um novo ID limpo
                         hostRoomId = "bingofamilia-" + Math.floor(1000 + Math.random() * 9000);
                         localStorage.setItem("bingo_room_id_v3", hostRoomId);
-                        try { hostPeer.destroy(); } catch (e) {}
+                        try { hostPeer.destroy(); } catch (e) { }
                         setTimeout(initHostPeer, 500);
                         return;
                     }
@@ -2976,7 +3201,7 @@
 
         function broadcastToPeers(payload) {
             hostConnections.forEach((conn) => {
-                try { if (conn.open) conn.send(payload); } catch (e) {}
+                try { if (conn.open) conn.send(payload); } catch (e) { }
             });
         }
 
@@ -3080,7 +3305,7 @@
             document.getElementById("winner-modal").classList.remove("hidden");
             playBingoFanfare();
             launchConfetti();
-            speakText(`BINGO!! BINGO!! Atenção família! Parabéns ${namesText}! Acaba de fazer BINGO na bola ${lastLetter}, número ${lastNum}!`, true);
+            speakText(`BINGO!! BINGO!! Atenção família! Parabéns ${namesText}! Acaba de fazer BINGO na bola ${getSpokenLetter(lastLetter)}, número ${lastNum}!`, true);
         }
 
         function closeWinnerModal() {
@@ -3201,15 +3426,15 @@
             }
 
             const VERSION_INFO = {
-                1:  { data: 19,  blocks: [[1, 26, 19]],              align: [] },
-                2:  { data: 34,  blocks: [[1, 44, 34]],              align: [6, 18] },
-                3:  { data: 55,  blocks: [[1, 70, 55]],              align: [6, 22] },
-                4:  { data: 80,  blocks: [[1, 100, 80]],             align: [6, 26] },
-                5:  { data: 108, blocks: [[1, 134, 108]],            align: [6, 30] },
-                6:  { data: 136, blocks: [[2, 86, 68]],              align: [6, 34] },
-                7:  { data: 156, blocks: [[2, 98, 78]],              align: [6, 22, 38] },
-                8:  { data: 194, blocks: [[2, 121, 97]],             align: [6, 24, 42] },
-                9:  { data: 232, blocks: [[2, 146, 116]],            align: [6, 26, 46] },
+                1: { data: 19, blocks: [[1, 26, 19]], align: [] },
+                2: { data: 34, blocks: [[1, 44, 34]], align: [6, 18] },
+                3: { data: 55, blocks: [[1, 70, 55]], align: [6, 22] },
+                4: { data: 80, blocks: [[1, 100, 80]], align: [6, 26] },
+                5: { data: 108, blocks: [[1, 134, 108]], align: [6, 30] },
+                6: { data: 136, blocks: [[2, 86, 68]], align: [6, 34] },
+                7: { data: 156, blocks: [[2, 98, 78]], align: [6, 22, 38] },
+                8: { data: 194, blocks: [[2, 121, 97]], align: [6, 24, 42] },
+                9: { data: 232, blocks: [[2, 146, 116]], align: [6, 26, 46] },
                 10: { data: 274, blocks: [[2, 86, 68], [2, 87, 69]], align: [6, 28, 50] }
             };
 
@@ -3338,8 +3563,8 @@
                         const rr = row + r, cc = col + c;
                         if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
                         modules[rr][cc] = (r >= 0 && r <= 6 && (c === 0 || c === 6)) ||
-                                          (c >= 0 && c <= 6 && (r === 0 || r === 6)) ||
-                                          (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+                            (c >= 0 && c <= 6 && (r === 0 || r === 6)) ||
+                            (r >= 2 && r <= 4 && c >= 2 && c <= 4);
                         isFunc[rr][cc] = true;
                     }
                 }
@@ -3446,7 +3671,7 @@
         function updateQrPreview() {
             const fullUrl = getFullQrUrl();
             document.getElementById("qr-target-preview").textContent = fullUrl;
-            try { PureQRCode.drawToCanvas(document.getElementById("qr-canvas"), fullUrl); } catch (e) {}
+            try { PureQRCode.drawToCanvas(document.getElementById("qr-canvas"), fullUrl); } catch (e) { }
         }
 
         function copyQrLink() {
@@ -3478,7 +3703,7 @@
                         restored = true;
                     }
                 }
-            } catch (e) {}
+            } catch (e) { }
 
             if (!restored || !mobileState.name) {
                 document.getElementById("mobile-join-screen").classList.remove("hidden");
@@ -3530,7 +3755,7 @@
             }
             setMobileConnUI("connecting", "⏳ Conectando à TV...");
             try {
-                if (mobilePeer) { try { mobilePeer.destroy(); } catch (e) {} }
+                if (mobilePeer) { try { mobilePeer.destroy(); } catch (e) { } }
                 mobilePeer = new Peer({ debug: 0 });
                 mobilePeer.on("open", () => {
                     mobileConn = mobilePeer.connect(mobileRoomId, { reliable: true });
@@ -3578,7 +3803,7 @@
                     cardId: mobileState.id,
                     matrix: mobileState.matrix
                 });
-            } catch (e) {}
+            } catch (e) { }
         }
 
         function generateFreshMobileCard() {
@@ -3593,7 +3818,7 @@
 
         function persistMobileState() {
             if (!isMobileMode) return;
-            try { localStorage.setItem("bingo_familia_mobile_v3", JSON.stringify(mobileState)); } catch (e) {}
+            try { localStorage.setItem("bingo_familia_mobile_v3", JSON.stringify(mobileState)); } catch (e) { }
         }
 
         function renderMobileGrid() {
@@ -3666,9 +3891,9 @@
 
         function toggleFullscreen() {
             if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen?.().catch(() => {});
+                document.documentElement.requestFullscreen?.().catch(() => { });
             } else {
-                document.exitFullscreen?.().catch(() => {});
+                document.exitFullscreen?.().catch(() => { });
             }
         }
 
@@ -3827,7 +4052,7 @@
                         <div class="manual-bingo-pill badge-O"><strong>O</strong><span>61 a 75</span></div>
                     </div>
                 `,
-                narration: "Quando o globo girar, preste atenção no anúncio! O locutor sempre fala primeiro a Letra — B, I, N, G ou O — e logo em seguida o número sorteado, acompanhado de uma frase divertida. A letra te mostra na hora em qual coluna da sua cartela procurar o número!"
+                narration: "Quando o globo girar, preste atenção no anúncio! O locutor sempre fala primeiro a Letra — Bê de Bingo, Í de Ilha, Êne de Natal, Gê de Gelo ou Ó de Óculos — e logo em seguida o número sorteado, acompanhado de uma frase divertida. A letra te mostra na hora em qual coluna da sua cartela procurar o número!"
             },
             {
                 target: "#tour-recent-card",
@@ -3878,7 +4103,7 @@
             document.getElementById("manual-tour-overlay").classList.add("hidden");
             document.getElementById("manual-spotlight").classList.add("hidden");
             document.getElementById("manual-backdrop-full").classList.add("hidden");
-            try { window.speechSynthesis?.cancel(); } catch (e) {}
+            try { window.speechSynthesis?.cancel(); } catch (e) { }
             applyMusicDucking(false);
         }
 
@@ -3902,7 +4127,7 @@
         function toggleManualVoice() {
             manualVoiceOn = !manualVoiceOn;
             updateManualMuteButton();
-            if (!manualVoiceOn) { try { window.speechSynthesis?.cancel(); } catch (e) {} applyMusicDucking(false); }
+            if (!manualVoiceOn) { try { window.speechSynthesis?.cancel(); } catch (e) { } applyMusicDucking(false); }
             else replayManualNarration();
         }
 
